@@ -1,7 +1,7 @@
 // Satzbahnhof: Startbildschirm, Laden der Sätze und Ablauf der Runden.
 
 import {
-  einstellungenAnwenden, escape, klang, offlineAktivieren, setzeEinstellung, spielstand, tonVorbereiten, vorlesen,
+  einstellungenAnwenden, escape, klang, offlineAktivieren, setzeEinstellung, spielstand, tonVorbereiten, vorlesen, zeigeKarte,
 } from '../assets/js/app.js';
 import {
   SATZGLIED_STUFEN, WORTART_STUFEN, leseSatz, naechsterSatz, passtZurStufe,
@@ -166,26 +166,6 @@ function starteRunde(spiel) {
   const feld = app.querySelector('#feld');
   if (spiel === 'wortarten') spieleWortarten(feld, { satz, stufe, fertig });
   else spieleSatzglieder(feld, { satz, stufe, fertig });
-}
-
-function zeigeKarte(symbol, titel, text, knoepfe) {
-  const el = document.createElement('div');
-  el.className = 'ueberlagerung';
-  el.innerHTML = `
-    <div class="karte" role="dialog" aria-modal="true" aria-label="${escape(titel)}">
-      <div class="gross">${symbol}</div>
-      <h2>${escape(titel)}</h2>
-      <p>${escape(text)}</p>
-      <div class="knoepfe">${knoepfe.map(([t, , haupt], i) => `<button class="knopf ${haupt ? 'haupt' : ''}" data-i="${i}">${t}</button>`).join('')}</div>
-    </div>`;
-  el.addEventListener('click', (e) => {
-    const b = e.target.closest('button[data-i]');
-    if (!b) return;
-    el.remove();
-    knoepfe[Number(b.dataset.i)][1]();
-  });
-  document.body.append(el);
-  el.querySelector('.knopf.haupt, .knopf')?.focus();
 }
 
 // ---------- Los geht's ----------

@@ -138,6 +138,11 @@ export const klang = {
     ton(1100, 0.02, 0.5, { typ: 'triangle', lautstaerke: 0.08 });
     for (let i = 0; i < 6; i++) rauschen(0.6 + i * (0.42 - i * 0.04), 0.22, 0.06 + i * 0.01);
   },
+  platsch() {
+    if (!this.an) return;
+    rauschen(0, 0.3, 0.1);
+    ton(180, 0, 0.18, { typ: 'sine', lautstaerke: 0.1, bis: 90 });
+  },
   fanfare() {
     if (!this.an) return;
     [523, 659, 784, 1047].forEach((f, i) => ton(f, i * 0.11, 0.4, { lautstaerke: 0.12 }));
@@ -173,6 +178,34 @@ export const vorlesen = {
     if (this.verfuegbar) window.speechSynthesis.cancel();
   },
 };
+
+// ---------- Emil und Karten ----------
+
+/** Emil, der Esel, sagt etwas. stimmung: '' | 'gut' | 'hmm'. `text` darf HTML enthalten. */
+export function emil(el, text, stimmung = '') {
+  el.innerHTML = `<span class="emil" aria-hidden="true">🫏</span><p class="sprechblase ${stimmung}" role="status">${text}</p>`;
+}
+
+/** Eine Karte über allem, z. B. als Belohnung. knoepfe: [[Text, Funktion, haupt?], …] */
+export function zeigeKarte(symbol, titel, text, knoepfe) {
+  const el = document.createElement('div');
+  el.className = 'ueberlagerung';
+  el.innerHTML = `
+    <div class="karte" role="dialog" aria-modal="true" aria-label="${escape(titel)}">
+      <div class="gross">${symbol}</div>
+      <h2>${escape(titel)}</h2>
+      <p>${escape(text)}</p>
+      <div class="knoepfe">${knoepfe.map(([t, , haupt], i) => `<button class="knopf ${haupt ? 'haupt' : ''}" data-i="${i}">${t}</button>`).join('')}</div>
+    </div>`;
+  el.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-i]');
+    if (!b) return;
+    el.remove();
+    knoepfe[Number(b.dataset.i)][1]();
+  });
+  document.body.append(el);
+  el.querySelector('.knopf.haupt, .knopf')?.focus();
+}
 
 // ---------- Kleinkram ----------
 

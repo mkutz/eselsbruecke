@@ -2,6 +2,8 @@
 
 import { escape, klang, warte } from '../assets/js/app.js';
 
+export { emil } from '../assets/js/app.js';
+
 export const LOK = `
 <svg class="lok" viewBox="0 0 130 92" aria-hidden="true">
   <rect x="2" y="8" width="50" height="10" rx="3" fill="#24463c"/>
@@ -25,11 +27,6 @@ export const DEKO = ['🌷', '🪴', '🪑', '🏮', '🐦', '🌻', '🐈', '�
 
 const LOB = ['Schön!', 'Genau.', 'Passt!', 'Prima.', 'Sehr gut.', 'Stimmt!'];
 export const lob = () => LOB[Math.floor(Math.random() * LOB.length)];
-
-/** Emil sagt etwas. stimmung: '' | 'gut' | 'hmm' */
-export function emil(el, text, stimmung = '') {
-  el.innerHTML = `<span class="emil" aria-hidden="true">🫏</span><p class="sprechblase ${stimmung}" role="status">${text}</p>`;
-}
 
 /** Der Zug fährt nach rechts aus dem Bild, mit Dampfwölkchen. */
 export async function abfahrt(zugEl) {

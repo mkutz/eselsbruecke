@@ -10,7 +10,7 @@ nicht bloß abfragen. Als Belohnung wird ein kleiner Ort auf der Insel nach und 
 | Ort | Fach | Thema | Stand |
 | --- | --- | --- | --- |
 | 🚂 Satzbahnhof | Deutsch | Wortarten und Satzglieder | spielbar |
-| 🎣 Angelsteg | Mathe | Brüche und Dezimalzahlen am Zahlenstrahl | geplant |
+| 🎣 Angelsteg | Mathe | Brüche, Dezimalzahlen und Prozent am Zahlenstrahl: Pose setzen, neue Namen, ordnen, addieren | spielbar |
 | 🌱 Schrebergarten | Mathe | Einheiten umrechnen (m, cm, m², a, ha …) | geplant |
 | 🫖 Teestube | Englisch | Vokabeln | geplant |
 
@@ -23,6 +23,19 @@ nicht bloß abfragen. Als Belohnung wird ein kleiner Ort auf der Insel nach und 
   Bei der **Umstellprobe** rangiert der Zug wirklich um – und man hört (Vorlesen) und sieht,
   ob der Satz noch richtig klingt. Danach die **Frageprobe**: Man stellt jedem Wagen eine Frage
   („Wo schläft der alte Hund?“) und bemalt ihn in der Farbe seines Satzglieds. Zwei Stufen.
+
+### Angelsteg
+
+Der Steg ist ein Zahlenstrahl von 0 bis 1 (oder 2), seine Planken sind die Einteilung: Halbe, Viertel,
+Zehntel … Emil angelt vom Ufer aus. Die Aufgaben werden zufällig erzeugt, je drei Stufen:
+
+- **Pose setzen:** Die Pose genau dorthin ziehen, wo 3/4, 0,35 oder 60 % schwimmt. Nach dem Fang zeigt der
+  Fisch alle seine Namen (3/4 = 0,75 = 75 %). In Stufe 3 passen die Planken nicht zur Zahl – erweitern!
+- **Neue Namen:** Erweitern, kürzen, in Dezimalzahl, Prozent oder Bruch umwandeln. Der Fisch bleibt an
+  seiner Stelle, nur die Planken werden fein- oder grobgesägt.
+- **Wettangeln:** Fische mit gemischten Schreibweisen der Größe nach fangen.
+- **Lange Leine:** Zwei Leinen hintereinander addieren. Erst Planken finden, an denen beide genau
+  enden (gemeinsamer Nenner), dann die Pose ans Ende setzen.
 
 ## Ausprobieren
 
