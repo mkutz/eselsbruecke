@@ -1,6 +1,6 @@
-// Offline-Unterstützung: alles einmal Geladene funktioniert auch ohne Netz.
-// Strategie: sofort aus dem Speicher antworten, im Hintergrund aktualisieren.
-const CACHE = 'eselsbruecke-v1';
+// Offline-Unterstützung: Online immer die neueste Version laden,
+// ohne Netz die zuletzt geladene Version aus dem Speicher nehmen.
+const CACHE = 'eselsbruecke-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => {
@@ -15,11 +15,12 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const gespeichert = await cache.match(e.request);
-    const frisch = fetch(e.request).then((antwort) => {
+    try {
+      const antwort = await fetch(e.request, { cache: 'no-cache' });
       if (antwort.ok) cache.put(e.request, antwort.clone());
       return antwort;
-    }).catch(() => gespeichert);
-    return gespeichert || frisch;
+    } catch {
+      return (await cache.match(e.request)) || Response.error();
+    }
   })());
 });

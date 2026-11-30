@@ -84,9 +84,41 @@ function rauschen(start, dauer, lautstaerke = 0.08) {
   quelle.start(t);
 }
 
+/**
+ * iPad/iPhone: Ton und Vorlesen funktionieren erst, nachdem sie in einem echten
+ * Antippen einmal gestartet wurden. Außerdem schaltet der Stumm-Modus Web Audio ab,
+ * solange die Seite sich nicht als „Wiedergabe“ anmeldet.
+ */
+let entsperrt = false;
+function entsperren() {
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+  } catch { /* ältere Browser */ }
+  const a = ctx();
+  if (a) {
+    const stille = a.createBuffer(1, 1, 22050);
+    const quelle = a.createBufferSource();
+    quelle.buffer = stille;
+    quelle.connect(a.destination);
+    quelle.start(0);
+  }
+  if (!entsperrt && 'speechSynthesis' in window) {
+    const leer = new SpeechSynthesisUtterance(' ');
+    leer.volume = 0;
+    window.speechSynthesis.speak(leer);
+  }
+  entsperrt = true;
+  if (a?.state === 'running') {
+    for (const typ of ['touchend', 'click', 'keydown']) document.removeEventListener(typ, entsperren, true);
+  }
+}
+
+export function tonVorbereiten() {
+  for (const typ of ['touchend', 'click', 'keydown']) document.addEventListener(typ, entsperren, true);
+}
+
 export const klang = {
   an: true,
-  entsperren() { ctx(); },
   richtig() {
     if (!this.an) return;
     ton(660, 0, 0.25);

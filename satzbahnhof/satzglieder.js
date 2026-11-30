@@ -88,6 +88,8 @@ export function spieleSatzglieder(root, { satz, stufe, fertig }) {
     steuerung.querySelectorAll('button').forEach((b) => { b.disabled = true; });
     probleme = [];
     zeichneKoppeln();
+    // Während des Rangierens gibt es keine Kupplungs-Knöpfe; der Abstand bleibt gleich.
+    zug.querySelectorAll('.kupplung').forEach((k) => k.remove());
     zug.classList.add('rangiert');
 
     const teile = teileAusKupplungen(n, gekoppelt);
@@ -96,23 +98,22 @@ export function spieleSatzglieder(root, { satz, stufe, fertig }) {
 
     emil(emilEl, 'Jetzt wird rangiert! Hör genau hin: Klingt der Satz noch richtig?');
     zeigeTafel({ oben: 'So steht der Satz da:', text: satz.text });
-    await warte(1600);
+    vorlesen.sprich(satz.text);
+    await warte(1400);
 
     for (const probe of proben) {
-      rangiere(zug, probe.ordnung.map((k) => String(teile[k][0])));
-      setzeSchreibung(probe.ordnung.map((k) => teile[k]));
-      await warte(950);
+      zeigeTafel({ oben: 'Wird umgestellt …', text: '' });
+      await rangiere(zug, probe.ordnung.map((k) => String(teile[k][0])), {
+        aendern: () => setzeSchreibung(probe.ordnung.map((k) => teile[k])),
+      });
       zeigeTafel({ oben: 'Umgestellt:', text: probe.text, zeichen: probe.gueltig });
       vorlesen.sprich(probe.text);
-      await warte(2600);
+      await warte(2400);
     }
 
     if (proben.length) {
-      rangiere(zug, teile.map((t) => String(t[0])));
-      setzeSchreibung(teile);
-      await warte(950);
+      await rangiere(zug, teile.map((t) => String(t[0])), { aendern: () => setzeSchreibung(teile) });
     }
-    zug.classList.remove('rangiert');
 
     if (pruefung.ok) {
       klang.richtig();
@@ -127,6 +128,7 @@ export function spieleSatzglieder(root, { satz, stufe, fertig }) {
     klang.hmm();
     zeigeTafel({ oben: 'Wieder zurück:', text: satz.text });
     probleme = pruefung.probleme;
+    zug.classList.remove('rangiert');
     zeichneKoppeln();
     const art = probleme.includes('prädikat') ? 'prädikat' : (probleme.find(Boolean));
     emil(emilEl, HINWEIS[art], 'hmm');
@@ -149,6 +151,7 @@ export function spieleSatzglieder(root, { satz, stufe, fertig }) {
 
   function starteFragen() {
     phase = 'fragen';
+    zug.classList.remove('rangiert');
     zug.innerHTML = satz.glieder.map((g, gi) => `
       <button class="wagen rangier frage-wagen" data-glied="${gi}">
         <span class="woerter">${g.woerter.map((w) => escape(wortform(w, w.idx === 0))).join(' ')}</span>

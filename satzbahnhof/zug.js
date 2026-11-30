@@ -52,26 +52,48 @@ export async function abfahrt(zugEl) {
 }
 
 /**
- * Ordnet Wagen in einem Behälter neu an und lässt sie sanft an den neuen Platz rollen.
+ * Ordnet Wagen in einem Behälter neu an und lässt sie an den neuen Platz fahren.
  * `schluessel` ist die gewünschte Reihenfolge der data-key-Werte.
+ * Wagen, die nach vorn (links) wandern, werden wie mit einem Kran angehoben,
+ * damit sie nicht durch die anderen hindurchfahren.
+ * `aendern` läuft nach dem Umsortieren und vor dem Messen (z. B. für Groß-/Kleinschreibung).
+ * Liefert ein Promise, das erfüllt ist, sobald alle Wagen angekommen sind.
  */
-export function rangiere(behaelter, schluessel, vor) {
+export function rangiere(behaelter, schluessel, { dauer = 1100, aendern } = {}) {
   const skala = Number(behaelter.style.getPropertyValue('--skala')) || 1;
   const wagen = new Map([...behaelter.querySelectorAll(':scope > .wagen')].map((e) => [e.dataset.key, e]));
+  for (const e of wagen.values()) e.getAnimations().forEach((a) => a.finish());
   const alt = new Map([...wagen].map(([k, e]) => [k, e.getBoundingClientRect()]));
   const anker = behaelter.querySelector(':scope > .lok-halter');
   for (const k of schluessel) behaelter.insertBefore(wagen.get(k), anker);
+  aendern?.();
+
+  const animationen = [];
   for (const [k, e] of wagen) {
     const a = alt.get(k);
     const b = e.getBoundingClientRect();
-    e.style.transition = 'none';
-    e.style.transform = `translate(${(a.left - b.left) / skala}px, ${(a.top - b.top) / skala}px)`;
+    const dx = (a.left - b.left) / skala;
+    const dy = (a.top - b.top) / skala;
+    if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
+    const nachVorn = dx > 0;
+    const bilder = nachVorn
+      ? [
+        { transform: `translate(${dx}px, ${dy}px)` },
+        { transform: `translate(${dx}px, ${dy - 70}px) rotate(-2deg)`, offset: 0.2 },
+        { transform: `translate(0px, -70px) rotate(1deg)`, offset: 0.8 },
+        { transform: 'none' },
+      ]
+      : [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }];
+    const anim = e.animate(bilder, {
+      duration: dauer,
+      easing: nachVorn ? 'ease-in-out' : 'cubic-bezier(.45,0,.25,1)',
+      delay: nachVorn ? 0 : dauer * 0.15,
+      fill: 'backwards',
+    });
+    if (nachVorn) e.style.zIndex = '2';
+    animationen.push(anim.finished.then(() => { e.style.zIndex = ''; }));
   }
-  behaelter.getBoundingClientRect();
-  for (const e of wagen.values()) {
-    e.style.transition = `transform ${vor ?? 900}ms cubic-bezier(.45,0,.25,1)`;
-    e.style.transform = '';
-  }
+  return Promise.all(animationen);
 }
 
 export function anzeigetafel(el, { oben = '', text, zeichen = null }) {

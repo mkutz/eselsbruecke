@@ -1,7 +1,7 @@
 // Satzbahnhof: Startbildschirm, Laden der Sätze und Ablauf der Runden.
 
 import {
-  einstellungenAnwenden, escape, klang, offlineAktivieren, setzeEinstellung, spielstand, vorlesen,
+  einstellungenAnwenden, escape, klang, offlineAktivieren, setzeEinstellung, spielstand, tonVorbereiten, vorlesen,
 } from '../assets/js/app.js';
 import {
   SATZGLIED_STUFEN, WORTART_STUFEN, leseSatz, naechsterSatz, passtZurStufe,
@@ -15,7 +15,7 @@ const app = document.querySelector('#app');
 
 offlineAktivieren('../');
 einstellungenAnwenden();
-document.addEventListener('pointerdown', () => klang.entsperren(), { once: true });
+tonVorbereiten();
 
 const stand = spielstand('satzbahnhof', { zuege: 0, statistik: {}, aus: [], stufe: { wortarten: 0, satzglieder: 0 } });
 const zuletzt = [];

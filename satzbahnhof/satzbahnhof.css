@@ -10,6 +10,7 @@ body {
 
 #app {
   min-height: 100dvh;
+  overflow-x: hidden;
   display: flex;
   flex-direction: column;
 }
@@ -196,7 +197,7 @@ body {
 .satzzeichen { font-size: 1.8rem; font-weight: 800; align-self: center; }
 
 /* Zug und Gleis */
-.zug-bereich { margin-top: auto; overflow: hidden; padding-top: 18px; }
+.zug-bereich { margin-top: auto; overflow-x: clip; overflow-y: visible; padding-top: 18px; }
 .zug {
   display: flex;
   align-items: flex-end;
@@ -286,6 +287,7 @@ body {
 /* Rangier-Zug: Wagen so breit wie ihre Wörter */
 .rangier-zug {
   --skala: 1;
+  --kupplung: 32px;
   flex-wrap: nowrap;
   justify-content: flex-start;
   transform: scale(var(--skala));
@@ -307,15 +309,16 @@ body {
 }
 .wagen.rangier .wort { white-space: nowrap; }
 .wagen.rangier.hakt { box-shadow: 0 0 0 4px var(--hmm), inset 0 -8px 0 rgba(0,0,0,.12); }
-.rangier-zug.rangiert .kupplung { display: none; }
-.rangier-zug.rangiert > .wagen { margin-right: 10px; }
+/* Beim Rangieren: Abstand wie mit Kupplung, damit nichts springt */
+.rangier-zug.rangiert > .wagen { margin-right: var(--kupplung); }
+.rangier-zug.rangiert > .wagen:nth-last-child(2) { margin-right: 0; }
 
 .kupplung, .trenner {
   flex: none;
   align-self: center;
   display: grid;
   place-items: center;
-  width: 32px;
+  width: var(--kupplung, 32px);
   height: 56px;
   margin: 0 0 14px;
   padding: 0;
@@ -421,5 +424,4 @@ body {
   .wortarten-zug { flex-wrap: wrap; }
   .wortarten-zug .wagen.ziel { flex-basis: 22%; margin-right: 4px; }
   .wagen { min-height: 74px; }
-  .kupplung { width: 30px; }
 }
