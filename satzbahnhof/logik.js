@@ -21,8 +21,8 @@ export const WORTARTEN = {
 
 export const WORTART_STUFEN = [
   { name: 'Stufe 1', beschreibung: 'Nomen, Verben, Adjektive', arten: ['N', 'V', 'Adj'] },
-  { name: 'Stufe 2', beschreibung: '+ Artikel und Pronomen', arten: ['N', 'V', 'Adj', 'Art', 'Pron'] },
-  { name: 'Stufe 3', beschreibung: '+ Präpositionen, Konjunktionen, Adverbien', arten: ['N', 'V', 'Adj', 'Art', 'Pron', 'Präp', 'Konj', 'Adv'] },
+  { name: 'Stufe 2', beschreibung: '+ Artikel und Pronomen', arten: ['N', 'V', 'Adj', 'Art', 'Pron'], neu: ['Art', 'Pron'] },
+  { name: 'Stufe 3', beschreibung: '+ Präpositionen, Konjunktionen, Adverbien', arten: ['N', 'V', 'Adj', 'Art', 'Pron', 'Präp', 'Konj', 'Adv'], neu: ['Präp', 'Konj', 'Adv'] },
 ];
 
 export const SATZGLIEDER = {
@@ -197,7 +197,8 @@ export function frageprobe(satz, zielIndex, rolle) {
 
 /** Passt ein Satz zur gewählten Stufe? */
 export function passtZurStufe(satz, spiel, stufe) {
-  if (spiel === 'wortarten') return satz.woerter.some((w) => stufe.arten.includes(w.wa));
+  // Auf Gleis 1 kommen nur Sätze, in denen die Wortarten dieser Stufe auch vorkommen.
+  if (spiel === 'wortarten') return satz.woerter.some((w) => (stufe.neu || stufe.arten).includes(w.wa));
   if (satz.nur && satz.nur !== 'satzglieder') return false;
   return satz.glieder.every((g) => stufe.rollen.includes(g.rolle));
 }

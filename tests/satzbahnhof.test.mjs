@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  leseSatz, satzText, teileAusKupplungen, pruefeTeile, umstellungen, frageprobe, passtZurStufe, SATZGLIED_STUFEN,
+  leseSatz, satzText, teileAusKupplungen, pruefeTeile, umstellungen, frageprobe, passtZurStufe, SATZGLIED_STUFEN, WORTART_STUFEN,
 } from '../satzbahnhof/logik.js';
 
 const hund = leseSatz({
@@ -86,4 +86,7 @@ test('Plural-Subjekt: Frageverb wird angepasst', () => {
 test('Stufen filtern Sätze', () => {
   assert.equal(passtZurStufe(hund, 'satzglieder', SATZGLIED_STUFEN[0]), false);
   assert.equal(passtZurStufe(kinder, 'satzglieder', SATZGLIED_STUFEN[0]), true);
+  // Gleis 1, Stufe 3: nur Sätze mit Präposition, Konjunktion oder Adverb
+  assert.equal(passtZurStufe(hund, 'wortarten', WORTART_STUFEN[2]), true);
+  assert.equal(passtZurStufe(kinder, 'wortarten', WORTART_STUFEN[2]), false);
 });

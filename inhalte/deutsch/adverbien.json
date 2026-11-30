@@ -1,0 +1,133 @@
+{
+  "titel": "Wann? Wo? Wie? – Sätze mit Adverbien",
+  "quelle": "Selbst ausgedacht für die Eselsbrücke",
+  "saetze": [
+    { "glieder": [
+      { "rolle": "Zeit", "woerter": ["Heute/Adv"] },
+      { "rolle": "Prädikat", "woerter": ["spielt/V"] },
+      { "rolle": "Subjekt", "woerter": ["die/Art", "Klasse/N"] },
+      { "rolle": "Ort", "frage": "Wo", "woerter": ["draußen/Adv"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Der/Art", "Hund/N"] },
+      { "rolle": "Prädikat", "woerter": ["wartet/V"] },
+      { "rolle": "Ort", "frage": "Wo", "woerter": ["dort/Adv"] },
+      { "rolle": "ArtUndWeise", "woerter": ["geduldig/Adj"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Zeit", "woerter": ["Morgens/Adv"] },
+      { "rolle": "Prädikat", "woerter": ["trinkt/V"] },
+      { "rolle": "Subjekt", "woerter": ["Mama/N"] },
+      { "rolle": "ArtUndWeise", "woerter": ["gern/Adv"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["Tee/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Zeit", "woerter": ["Bald/Adv"] },
+      { "rolle": "Prädikat", "woerter": ["fährt/V"] },
+      { "rolle": "Subjekt", "woerter": ["der/Art", "Zug/N"] },
+      { "rolle": "ArtUndWeise", "woerter": ["sehr/Adv", "schnell/Adj"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Die/Art", "Katze/N"] },
+      { "rolle": "Prädikat", "woerter": ["springt/V"] },
+      { "rolle": "Zeit", "woerter": ["sofort/Adv"] },
+      { "rolle": "Ort", "frage": "Wohin", "woerter": ["hinauf/Adv"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Zeit", "woerter": ["Gestern/Adv"] },
+      { "rolle": "Prädikat", "woerter": ["fand/V"] },
+      { "rolle": "Subjekt", "woerter": ["Paul/N"] },
+      { "rolle": "Ort", "frage": "Wo", "woerter": ["hier/Adv"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["einen/Art", "Schlüssel/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Die/Art", "Kinder/N"] },
+      { "rolle": "Prädikat", "woerter": ["lachen/V"], "frageVerb": "lacht" },
+      { "rolle": "ArtUndWeise", "woerter": ["sehr/Adv", "laut/Adj"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Zeit", "woerter": ["Vormittags/Adv"] },
+      { "rolle": "Prädikat", "woerter": ["lernt/V"] },
+      { "rolle": "Subjekt", "woerter": ["Lena/N"] },
+      { "rolle": "ArtUndWeise", "woerter": ["fleißig/Adj"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["Vokabeln/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Der/Art", "Igel/N"] },
+      { "rolle": "Prädikat", "woerter": ["sucht/V"] },
+      { "rolle": "Zeit", "woerter": ["nachts/Adv"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["Futter/N"] },
+      { "rolle": "Ort", "frage": "Wo", "woerter": ["im/Präp", "Garten/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Oma/N", "und/Konj", "Opa/N"] },
+      { "rolle": "Prädikat", "woerter": ["wohnen/V"], "frageVerb": "wohnt" },
+      { "rolle": "Zeit", "woerter": ["jetzt/Adv"] },
+      { "rolle": "Ort", "frage": "Wo", "woerter": ["dort/Adv"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Zeit", "woerter": ["Danach/Adv"] },
+      { "rolle": "Prädikat", "woerter": ["isst/V"] },
+      { "rolle": "Subjekt", "woerter": ["die/Art", "Familie/N"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["ein/Art", "Eis/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Lisa/N"] },
+      { "rolle": "Prädikat", "woerter": ["malt/V"] },
+      { "rolle": "ArtUndWeise", "woerter": ["gern/Adv"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["Hunde/N", "und/Konj", "Katzen/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Zeit", "woerter": ["Nachts/Adv"] },
+      { "rolle": "Prädikat", "woerter": ["läuft/V"] },
+      { "rolle": "Subjekt", "woerter": ["der/Art", "Hamster/N"] },
+      { "rolle": "Ort", "frage": "Wo", "woerter": ["im/Präp", "Rad/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Ort", "frage": "Wo", "woerter": ["Draußen/Adv"] },
+      { "rolle": "Prädikat", "woerter": ["weht/V"] },
+      { "rolle": "Subjekt", "woerter": ["ein/Art", "sehr/Adv", "kalter/Adj", "Wind/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Die/Art", "Schnecke/N"] },
+      { "rolle": "Prädikat", "woerter": ["kriecht/V"] },
+      { "rolle": "ArtUndWeise", "woerter": ["sehr/Adv", "langsam/Adj"] },
+      { "rolle": "Ort", "frage": "Wohin", "woerter": ["vorwärts/Adv"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Zeit", "woerter": ["Morgen/Adv"] },
+      { "rolle": "Prädikat", "woerter": ["besucht/V"] },
+      { "rolle": "Subjekt", "woerter": ["Mia/N"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["ihre/Pron", "Tante/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Der/Art", "Vogel/N"] },
+      { "rolle": "Prädikat", "woerter": ["sitzt/V"] },
+      { "rolle": "Ort", "frage": "Wo", "woerter": ["dort/Adv", "oben/Adv"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Die/Art", "Ente/N"] },
+      { "rolle": "Prädikat", "woerter": ["schwimmt/V"] },
+      { "rolle": "ArtUndWeise", "woerter": ["sehr/Adv", "gern/Adv"] },
+      { "rolle": "Ort", "frage": "Wo", "woerter": ["im/Präp", "Teich/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Zeit", "woerter": ["Mittags/Adv"] },
+      { "rolle": "Prädikat", "woerter": ["isst/V"] },
+      { "rolle": "Subjekt", "woerter": ["Ben/N"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["eine/Art", "Suppe/N", "oder/Konj", "ein/Art", "Brot/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Der/Art", "Junge/N"] },
+      { "rolle": "Prädikat", "woerter": ["fragt/V"] },
+      { "rolle": "Zeit", "woerter": ["sofort/Adv"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["seinen/Pron", "Lehrer/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Zeit", "woerter": ["Abends/Adv"] },
+      { "rolle": "Prädikat", "woerter": ["leuchten/V"], "frageVerb": "leuchtet" },
+      { "rolle": "Subjekt", "woerter": ["die/Art", "Sterne/N"] },
+      { "rolle": "Ort", "frage": "Wo", "woerter": ["am/Präp", "Himmel/N"] }
+    ] }
+  ]
+}

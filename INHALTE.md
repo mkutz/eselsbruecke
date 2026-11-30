@@ -36,6 +36,9 @@ Ein Satz besteht aus seinen **Satzgliedern** in der richtigen Reihenfolge. Jedes
 | `Konj` | Konjunktion |
 | `Adv` | Adverb |
 
+Auf Gleis 1 zeigt jede Stufe nur Sätze, in denen ihre neuen Wortarten vorkommen. Für Stufe 3 braucht
+es also Sätze mit Präpositionen, Konjunktionen oder Adverbien (*heute, dort, gern, sehr, draußen*).
+
 ### Satzglieder
 
 | Rolle | Frage |
