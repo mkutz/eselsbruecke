@@ -70,3 +70,26 @@ Nach dem Bearbeiten prüfen:
 ```bash
 npm test
 ```
+
+## Englisch: Vokabeln für die Teestube
+
+Eine Datei in `inhalte/englisch/` ist eine Einheit (z. B. eine Unit aus dem Buch) und muss in
+`inhalte/englisch/index.json` stehen.
+
+```json
+{
+  "titel": "Unit 2: At school",
+  "woerter": [
+    { "en": "to share", "de": "(sich etwas) teilen; aufteilen", "satz": "Let's {share} the big muffin." },
+    { "en": "film; movie", "de": "der Film" },
+    { "en": "Wednesday", "de": "(der) Mittwoch", "hinweis": "Wochentage schreibt man groß" }
+  ]
+}
+```
+
+- **Mehrere richtige Antworten** mit Semikolon trennen: `"film; movie"`.
+- **Klammern sind freiwillig:** `(sich etwas) teilen` gilt als „sich etwas teilen“ und als „teilen“.
+  Deutsche Artikel sind beim Antworten immer freiwillig.
+- **Verben mit „to“** eintragen wie im Buch. Fehlt das „to“ in der Antwort, zählt sie trotzdem, mit Hinweis.
+- **Lückensatz** (freiwillig): das gesuchte Wort in `{geschweifte Klammern}`, auch gebeugt (`She {goes} …`).
+- Großschreibung zählt im Englischen (*Wednesday*, *I*), im Deutschen nicht.

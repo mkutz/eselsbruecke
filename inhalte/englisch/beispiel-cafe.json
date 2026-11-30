@@ -1,0 +1,20 @@
+{
+  "titel": "Beispiel: At the café",
+  "quelle": "Selbst ausgedacht für die Eselsbrücke",
+  "woerter": [
+    { "en": "tea", "de": "der Tee", "satz": "Would you like a cup of {tea}?" },
+    { "en": "cup", "de": "die Tasse", "satz": "Can I have a {cup} of hot chocolate, please?" },
+    { "en": "to order", "de": "bestellen", "satz": "We want to {order} two pieces of cake." },
+    { "en": "menu", "de": "die Speisekarte", "satz": "The waiter brings us the {menu}." },
+    { "en": "waiter", "de": "der Kellner", "satz": "The {waiter} is very friendly." },
+    { "en": "bill", "de": "die Rechnung", "satz": "Can we have the {bill}, please?" },
+    { "en": "delicious", "de": "köstlich; lecker", "satz": "This cake is {delicious}!" },
+    { "en": "sugar", "de": "der Zucker", "satz": "Do you take {sugar} in your tea?" },
+    { "en": "thirsty", "de": "durstig", "satz": "I'm {thirsty}. Can I have some water?" },
+    { "en": "to share", "de": "(sich etwas) teilen", "satz": "Let's {share} the big muffin." },
+    { "en": "biscuit", "de": "der Keks", "satz": "Grandma always has a {biscuit} with her tea." },
+    { "en": "Wednesday", "de": "(der) Mittwoch", "satz": "The café is closed on {Wednesday}." },
+    { "en": "spoon", "de": "der Löffel", "satz": "You need a {spoon} for the soup." },
+    { "en": "to pay", "de": "(be)zahlen", "satz": "Dad wants to {pay} for everything." }
+  ]
+}

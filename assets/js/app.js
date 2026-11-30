@@ -151,26 +151,30 @@ export const klang = {
 
 // ---------- Vorlesen ----------
 
-let stimme;
-function deutscheStimme() {
-  if (stimme !== undefined) return stimme;
+const stimmen = {};
+function stimmeFuer(sprache) {
+  if (stimmen[sprache] !== undefined) return stimmen[sprache];
   const alle = window.speechSynthesis?.getVoices() || [];
   if (!alle.length) return null; // Stimmen noch nicht geladen – beim nächsten Mal erneut versuchen
-  stimme = alle.find((s) => s.lang === 'de-DE' && /Anna|Petra|Helena/i.test(s.name))
-    || alle.find((s) => s.lang?.startsWith('de')) || null;
-  return stimme;
+  const bevorzugt = { 'de-DE': /Anna|Petra|Helena/i, 'en-GB': /Daniel|Kate|Serena|Arthur|Martha/i }[sprache];
+  const basis = sprache.slice(0, 2);
+  stimmen[sprache] = alle.find((s) => s.lang === sprache && bevorzugt?.test(s.name))
+    || alle.find((s) => s.lang === sprache)
+    || alle.find((s) => s.lang?.startsWith(basis)) || null;
+  return stimmen[sprache];
 }
 
 export const vorlesen = {
   an: true,
   verfuegbar: 'speechSynthesis' in window,
-  sprich(text, { immer = false } = {}) {
+  /** sprache: 'de-DE' (Standard) oder z. B. 'en-GB' */
+  sprich(text, { immer = false, sprache = 'de-DE', tempo = 0.92 } = {}) {
     if (!this.verfuegbar || (!this.an && !immer)) return;
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'de-DE';
-    u.rate = 0.92;
-    const s = deutscheStimme();
+    u.lang = sprache;
+    u.rate = tempo;
+    const s = stimmeFuer(sprache);
     if (s) u.voice = s;
     window.speechSynthesis.speak(u);
   },

@@ -12,7 +12,7 @@ nicht bloß abfragen. Als Belohnung wird ein kleiner Ort auf der Insel nach und 
 | 🚂 Satzbahnhof | Deutsch | Wortarten und Satzglieder | spielbar |
 | 🎣 Angelsteg | Mathe | Brüche, Dezimalzahlen und Prozent am Zahlenstrahl: Zielwurf, neue Namen, ordnen, addieren | spielbar |
 | 🌱 Schrebergarten | Mathe | Einheiten umrechnen (m, cm, m², a, ha …) | geplant |
-| 🫖 Teestube | Englisch | Vokabeln | geplant |
+| 🫖 Teestube | Englisch | Vokabeln schreiben mit Karteikasten | spielbar |
 
 ### Satzbahnhof
 
@@ -36,6 +36,18 @@ Zehntel … Emil angelt vom Ufer aus. Die Aufgaben werden zufällig erzeugt, je 
 - **Wettangeln:** Fische mit gemischten Schreibweisen der Größe nach fangen.
 - **Lange Leine:** Zwei Leinen hintereinander addieren. Erst Planken finden, an denen beide genau
   enden (gemeinsamer Nenner), dann den Schwimmer ans Ende setzen.
+
+### Teestube
+
+Vokabeln werden immer selbst geschrieben – die Rechtschreibung soll hängen bleiben. Abfragen:
+Deutsch → Englisch, Englisch → Deutsch, Lückensätze und ein gemischter Probetest.
+
+- Bei einem kleinen Fehler zeigt die Karteikarte Buchstabe für Buchstabe, was falsch war, was fehlte
+  und was zu viel war.
+- Danach **anschauen, abdecken, schreiben, prüfen**: Das richtige Wort steht da und wird abgedeckt,
+  sobald man tippt. Später in der Runde kommt es noch einmal aus dem Kopf dran.
+- Ein Karteikasten aus fünf Teedosen merkt sich, welche Wörter sitzen; wackelige kommen öfter.
+- Am Ende stehen die kniffligen Wörter in einer Liste und lassen sich gleich noch einmal üben.
 
 ## Ausprobieren
 
