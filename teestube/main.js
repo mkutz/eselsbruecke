@@ -252,9 +252,15 @@ function starteRunde(art, vokabeln) {
     stapel = stapel.slice(1);
     fertig.push(karte);
     tassen();
-    const extra = notiz === 'ohneTo' ? `<p class="notiz">Im Test besser mit „to“: <b lang="en">${escape(karte.v.en[0])}</b></p>` : '';
+    const extra = {
+      ohneTo: `<p class="notiz">Im Test besser mit „to“: <b lang="en">${escape(karte.v.en[0])}</b></p>`,
+      form: `<p class="notiz">Denk auch an die Vergangenheit: <b lang="en">${escape(karte.v.en[0])}</b></p>`,
+    }[notiz] || '';
     kartenEl.innerHTML = `<div class="karten-kopf gut">✓ ${zufall(LOB)}</div>${loesungHTML()}${extra}`;
-    sag(notiz === 'ohneTo' ? 'Richtig! Verben stehen im Vokabelheft meist mit „to“.' : zufall(LOB), 'gut');
+    sag({
+      ohneTo: 'Richtig! Verben stehen im Vokabelheft meist mit „to“.',
+      form: 'Richtig! Das ist ein unregelmäßiges Verb – die Vergangenheitsform gehört dazu.',
+    }[notiz] || zufall(LOB), 'gut');
     englisch(englischesWort());
     pruefKnopf.textContent = 'Weiter';
     knoepfe([['🔊 Noch mal hören', () => englisch(englischesWort())]]);

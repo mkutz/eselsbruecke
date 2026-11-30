@@ -1,0 +1,27 @@
+{
+  "titel": "Unit 2: Station 3 – Where were Luke, Dave and Jay? (S. 221)",
+  "quelle": "Wörter aus dem Englischbuch, Lückensätze selbst ausgedacht",
+  "woerter": [
+    { "en": "backpack", "de": "Rucksack", "satz": "I put my lunch and a drink in my {backpack}." },
+    { "en": "to interrupt", "de": "unterbrechen", "satz": "Please don't {interrupt} me when I'm talking." },
+    { "en": "walking", "de": "Wandern", "satz": "My grandparents love {walking} in the mountains." },
+    { "en": "gorge scrambling", "de": "Schluchtenklettern", "satz": "On our class trip we went {gorge scrambling}." },
+    { "en": "to lend, lent (to)", "de": "leihen; verleihen", "hinweis": "unregelmäßiges Verb", "satz": "Yesterday Tom {lent} me his bike." },
+    { "en": "equipment", "de": "Ausstattung; Ausrüstung", "satz": "You need special {equipment} for climbing." },
+    { "en": "ages ago", "de": "vor langer Zeit; vor einer Ewigkeit", "satz": "I saw that film {ages ago}." },
+    { "en": "anyway", "de": "jedenfalls; trotzdem; sowieso", "satz": "It's raining, but we're going to the park {anyway}." },
+    { "en": "to point at", "de": "zeigen auf", "satz": "Don't {point at} people. It isn't polite." },
+    { "en": "nobody", "de": "niemand", "satz": "I called, but {nobody} answered the phone." },
+    { "en": "to suggest", "de": "vorschlagen", "satz": "Mum {suggested} a picnic in the garden." },
+    { "en": "by now", "de": "inzwischen; mittlerweile", "satz": "They left two hours ago. They must be at home {by now}." },
+    { "en": "to arrive", "de": "ankommen", "satz": "Our train will {arrive} at ten o'clock." },
+    { "en": "to get on, got on (the bus)", "de": "einsteigen (in den Bus)", "hinweis": "unregelmäßiges Verb", "satz": "We {got on} the train in London." },
+    { "en": "watch", "de": "Armbanduhr", "satz": "I don't know the time. I haven't got a {watch}." },
+    { "en": "moment", "de": "Moment; Augenblick", "hinweis": "Achtung Aussprache: [ˈməʊmənt]", "satz": "Wait a {moment}, please!" },
+    { "en": "(my) fault", "de": "(meine) Schuld", "satz": "Don't be angry with me. It isn't my {fault}!" },
+    { "en": "journey", "de": "Reise; Fahrt", "satz": "The {journey} to Scotland took eight hours." },
+    { "en": "to dream, dreamt", "de": "träumen", "hinweis": "unregelmäßiges Verb", "satz": "Last night I {dreamt} about a big green dragon." },
+    { "en": "empty", "de": "leer", "satz": "My glass is {empty}. Can I have some more juice?" },
+    { "en": "seat", "de": "Sitz; Sitzplatz", "satz": "Excuse me, is this {seat} free?" }
+  ]
+}

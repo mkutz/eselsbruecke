@@ -1,0 +1,13 @@
+{
+  "titel": "Unit 2: Jobs (S. 221)",
+  "quelle": "Wörter aus dem Englischbuch, Lückensätze selbst ausgedacht",
+  "woerter": [
+    { "en": "mechanic", "de": "Mechaniker; Mechanikerin", "satz": "The {mechanic} repairs our old car." },
+    { "en": "taxi driver", "de": "Taxifahrer; Taxifahrerin", "satz": "The {taxi driver} takes us to the station." },
+    { "en": "farmer", "de": "Bauer; Bäuerin; Landwirt; Landwirtin", "satz": "The {farmer} has cows, pigs and sheep." },
+    { "en": "postman", "de": "Briefträger; Briefträgerin", "satz": "The {postman} brings a parcel for my sister." },
+    { "en": "singer", "de": "Sänger; Sängerin", "satz": "She is a famous {singer}. Everybody knows her songs." },
+    { "en": "teacher", "de": "Lehrer; Lehrerin", "satz": "Our English {teacher} gives us a lot of homework." },
+    { "en": "vet", "de": "Tierarzt; Tierärztin", "satz": "Our cat is ill, so we take her to the {vet}." }
+  ]
+}

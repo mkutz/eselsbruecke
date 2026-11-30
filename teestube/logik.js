@@ -118,6 +118,13 @@ export function pruefe(eingabe, loesungen, sprache = 'en') {
     const mitTo = alle.find((v) => v.startsWith('to ') && v.slice(3) === e);
     if (mitTo) return { ergebnis: 'richtig', ziel: mitTo, notiz: 'ohneTo' };
   }
+  if (sprache === 'en') {
+    // Unregelmäßige Verben: „to lend, lent“ – nur „to lend“ zählt auch, mit Erinnerung an die Form
+    for (const v of alle.filter((x) => x.includes(', '))) {
+      const kurz = v.split(', ')[0];
+      if ([e, kleinAnfang, `to ${e}`].includes(kurz)) return { ergebnis: 'richtig', ziel: v, notiz: 'form' };
+    }
+  }
   if (sprache === 'de') {
     // Bei deutschen Nomen ist die Großschreibung egal genug, um nicht zu stören
     const gleichOhneGross = alle.find((v) => v.toLowerCase() === e.toLowerCase());
@@ -129,12 +136,15 @@ export function pruefe(eingabe, loesungen, sprache = 'en') {
 
   let bester = alle[0];
   let bestAbstand = Infinity;
+  let vergleichsLaenge = [...bester].length;
   for (const v of alle) {
-    const d = abstand([...e.toLowerCase()], [...v.toLowerCase()]);
-    const wert = d.at(-1).at(-1);
-    if (wert < bestAbstand) { bestAbstand = wert; bester = v; }
+    // Bei „to lend, lent“ auch mit der Grundform „to lend“ vergleichen
+    for (const form of new Set([v, v.split(', ')[0]])) {
+      const wert = abstand([...e.toLowerCase()], [...form.toLowerCase()]).at(-1).at(-1);
+      if (wert < bestAbstand) { bestAbstand = wert; bester = v; vergleichsLaenge = [...form].length; }
+    }
   }
-  const erlaubt = Math.max(1, Math.floor([...bester].length / 4));
+  const erlaubt = Math.max(1, Math.floor(vergleichsLaenge / 4));
   return { ergebnis: bestAbstand <= erlaubt ? 'fast' : 'falsch', ziel: bester };
 }
 

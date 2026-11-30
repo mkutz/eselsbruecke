@@ -25,6 +25,18 @@ test('iPad-Apostroph und „to“', () => {
   assert.equal(r.notiz, 'ohneTo');
 });
 
+test('Unregelmäßige Verben: Grundform reicht, mit Erinnerung', () => {
+  const en = ['to lend, lent (to)'];
+  assert.equal(pruefe('to lend, lent', en).ergebnis, 'richtig');
+  assert.equal(pruefe('to lend, lent to', en).ergebnis, 'richtig');
+  const r = pruefe('to lend', en);
+  assert.equal(r.ergebnis, 'richtig');
+  assert.equal(r.notiz, 'form');
+  assert.equal(pruefe('lend', en).notiz, 'form');
+  assert.equal(pruefe('to get on', ['to get on, got on (the bus)']).ergebnis, 'richtig');
+  assert.equal(pruefe('to lnd', en).ergebnis, 'fast');
+});
+
 test('Deutsch: Artikel und Klammern sind freiwillig, mehrere Bedeutungen', () => {
   const de = leseVokabel({ en: 'to share', de: '(sich etwas) teilen; aufteilen' }).de;
   assert.deepEqual(de, ['(sich etwas) teilen', 'aufteilen']);
