@@ -1,0 +1,161 @@
+/* Eselsbrücke – gemeinsame Gestaltung aller Spiele */
+
+:root {
+  color-scheme: light;
+  --himmel: #cfe8f3;
+  --himmel-tief: #a9d3e6;
+  --wiese: #9cc979;
+  --wiese-tief: #6fa457;
+  --sand: #f3e3bd;
+  --creme: #fffaf0;
+  --holz: #b98249;
+  --holz-dunkel: #7f5427;
+  --tinte: #2f3a36;
+  --tinte-weich: #5b6a64;
+  --akzent: #e07a3f;
+  --gut: #4f9a5b;
+  --hmm: #e39b3a;
+  --schatten: 0 3px 0 rgba(47, 58, 54, 0.18), 0 8px 20px rgba(47, 58, 54, 0.12);
+  --rund: 16px;
+  --schrift: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; height: 100%; }
+
+body {
+  font-family: var(--schrift);
+  color: var(--tinte);
+  background: var(--himmel);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+button, a.knopf {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-height: 48px;
+  padding: 0.55em 1.2em;
+  border: none;
+  border-radius: 999px;
+  background: var(--creme);
+  box-shadow: var(--schatten);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.knopf:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(47, 58, 54, 0.18); }
+.knopf.haupt { background: var(--akzent); color: #fff; }
+.knopf.klein { min-height: 40px; font-size: 0.95rem; padding: 0.4em 0.9em; }
+.knopf:disabled { opacity: 0.45; pointer-events: none; }
+.knopf:focus-visible, .wagen:focus-visible, .kiste:focus-visible { outline: 3px solid var(--akzent); outline-offset: 3px; }
+
+/* Kopfzeile */
+.kopf {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 16px) 8px calc(env(safe-area-inset-left) + 16px);
+}
+.kopf h1 { flex: 1; margin: 0; font-size: 1.4rem; text-align: center; }
+
+/* Emil, der Esel, spricht */
+.emil-zeile {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  min-height: 76px;
+}
+.emil-zeile .emil {
+  font-size: 2.8rem;
+  line-height: 1;
+  flex: none;
+  transform-origin: bottom center;
+  animation: nicken 4s ease-in-out infinite;
+}
+.sprechblase {
+  position: relative;
+  margin: 0 0 10px;
+  padding: 12px 16px;
+  background: var(--creme);
+  border-radius: var(--rund);
+  box-shadow: var(--schatten);
+  font-size: 1.1rem;
+  line-height: 1.4;
+  max-width: 46rem;
+  animation: auftauchen 0.3s ease-out;
+}
+.sprechblase::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  bottom: 14px;
+  border: 8px solid transparent;
+  border-right-color: var(--creme);
+  border-left: 0;
+}
+.sprechblase.hmm { background: #fff1dc; }
+.sprechblase.hmm::before { border-right-color: #fff1dc; }
+.sprechblase.gut { background: #e6f4e2; }
+.sprechblase.gut::before { border-right-color: #e6f4e2; }
+
+/* Überlagerung für Pausen und Belohnungen */
+.ueberlagerung {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(47, 58, 54, 0.35);
+  z-index: 50;
+  animation: einblenden 0.25s ease-out;
+}
+.karte {
+  width: min(28rem, 100%);
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--creme);
+  box-shadow: var(--schatten);
+  text-align: center;
+}
+.karte h2 { margin: 0 0 8px; }
+.karte .gross { font-size: 4rem; margin: 8px 0; animation: hopsen 0.7s ease-out; }
+.karte .knoepfe { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 16px; }
+
+@keyframes nicken { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-4deg); } }
+@keyframes auftauchen { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes einblenden { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hopsen { 0% { transform: scale(0.3); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@keyframes wackeln {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px) rotate(-2deg); }
+  40% { transform: translateX(6px) rotate(2deg); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+
+.unsichtbar {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

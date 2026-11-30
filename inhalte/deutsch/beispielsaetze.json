@@ -1,0 +1,171 @@
+{
+  "titel": "Beispielsätze vom Esel",
+  "quelle": "Selbst ausgedacht für die Eselsbrücke",
+  "saetze": [
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Der/Art", "kleine/Adj", "Esel/N"] },
+      { "rolle": "Prädikat", "woerter": ["frisst/V"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["eine/Art", "Möhre/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Die/Art", "Lehrerin/N"] },
+      { "rolle": "Prädikat", "woerter": ["schenkt/V"] },
+      { "rolle": "Dativobjekt", "woerter": ["dem/Art", "Jungen/N"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["ein/Art", "Buch/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Mein/Pron", "Bruder/N"] },
+      { "rolle": "Prädikat", "woerter": ["baut/V"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["eine/Art", "riesige/Adj", "Sandburg/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Die/Art", "Katze/N"] },
+      { "rolle": "Prädikat", "woerter": ["beobachtet/V"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["den/Art", "bunten/Adj", "Vogel/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Oma/N"] },
+      { "rolle": "Prädikat", "woerter": ["backt/V"] },
+      { "rolle": "Dativobjekt", "woerter": ["ihrer/Pron", "Enkelin/N"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["einen/Art", "Kuchen/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Der/Art", "Schaffner/N"] },
+      { "rolle": "Prädikat", "woerter": ["hilft/V"] },
+      { "rolle": "Dativobjekt", "woerter": ["der/Art", "alten/Adj", "Dame/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Lena/N", "und/Konj", "Tim/N"] },
+      { "rolle": "Prädikat", "woerter": ["füttern/V"], "frageVerb": "füttert" },
+      { "rolle": "Akkusativobjekt", "woerter": ["die/Art", "Enten/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Das/Art", "Mädchen/N"] },
+      { "rolle": "Prädikat", "woerter": ["gibt/V"] },
+      { "rolle": "Dativobjekt", "woerter": ["ihrer/Pron", "Freundin/N"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["einen/Art", "Zettel/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Der/Art", "freundliche/Adj", "Bäcker/N"] },
+      { "rolle": "Prädikat", "woerter": ["verkauft/V"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["frische/Adj", "Brötchen/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Die/Art", "Kinder/N"] },
+      { "rolle": "Prädikat", "woerter": ["danken/V"], "frageVerb": "dankt" },
+      { "rolle": "Dativobjekt", "woerter": ["dem/Art", "Busfahrer/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Sie/Pron"] },
+      { "rolle": "Prädikat", "woerter": ["gibt/V"] },
+      { "rolle": "Dativobjekt", "woerter": ["ihm/Pron"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["den/Art", "Ball/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Er/Pron"] },
+      { "rolle": "Prädikat", "woerter": ["besucht/V"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["seine/Pron", "Tante/N"] }
+    ] },
+
+    { "glieder": [
+      { "rolle": "Zeit", "woerter": ["Am/Präp", "Morgen/N"] },
+      { "rolle": "Prädikat", "woerter": ["pfeift/V"] },
+      { "rolle": "Subjekt", "woerter": ["der/Art", "Zug/N"] },
+      { "rolle": "ArtUndWeise", "woerter": ["laut/Adj"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Der/Art", "alte/Adj", "Hund/N"] },
+      { "rolle": "Prädikat", "woerter": ["schläft/V"] },
+      { "rolle": "Ort", "frage": "Wo", "woerter": ["unter/Präp", "dem/Art", "Tisch/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Zeit", "woerter": ["Im/Präp", "Sommer/N"] },
+      { "rolle": "Prädikat", "woerter": ["schwimmt/V"] },
+      { "rolle": "Subjekt", "woerter": ["Paula/N"] },
+      { "rolle": "Ort", "frage": "Wo", "woerter": ["im/Präp", "See/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Grund", "woerter": ["Wegen/Präp", "des/Art", "Regens/N"] },
+      { "rolle": "Prädikat", "woerter": ["bleibt/V"] },
+      { "rolle": "Subjekt", "woerter": ["die/Art", "Klasse/N"] },
+      { "rolle": "Ort", "frage": "Wo", "woerter": ["im/Präp", "Klassenzimmer/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Der/Art", "Esel/N"] },
+      { "rolle": "Prädikat", "woerter": ["trägt/V"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["die/Art", "schweren/Adj", "Taschen/N"] },
+      { "rolle": "ArtUndWeise", "woerter": ["geduldig/Adj"] },
+      { "rolle": "Ort", "frage": "Wohin", "woerter": ["über/Präp", "die/Art", "Brücke/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Zeit", "woerter": ["Morgen/Adv"] },
+      { "rolle": "Prädikat", "woerter": ["schreibt/V"] },
+      { "rolle": "Subjekt", "woerter": ["die/Art", "Klasse/N"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["eine/Art", "Mathearbeit/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Zeit", "woerter": ["Heute/Adv"] },
+      { "rolle": "Prädikat", "woerter": ["erzählt/V"] },
+      { "rolle": "Subjekt", "woerter": ["Opa/N"] },
+      { "rolle": "Dativobjekt", "woerter": ["den/Art", "Kindern/N"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["eine/Art", "Geschichte/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Grund", "woerter": ["Vor/Präp", "Freude/N"] },
+      { "rolle": "Prädikat", "woerter": ["tanzt/V"] },
+      { "rolle": "Subjekt", "woerter": ["das/Art", "Mädchen/N"] },
+      { "rolle": "Ort", "frage": "Wo", "woerter": ["durch/Präp", "die/Art", "Küche/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "ArtUndWeise", "woerter": ["Leise/Adj"] },
+      { "rolle": "Prädikat", "woerter": ["öffnet/V"] },
+      { "rolle": "Subjekt", "woerter": ["Max/N"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["die/Art", "Tür/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Zeit", "woerter": ["Nach/Präp", "der/Art", "Schule/N"] },
+      { "rolle": "Prädikat", "woerter": ["spielen/V"], "frageVerb": "spielt" },
+      { "rolle": "Subjekt", "woerter": ["die/Art", "Freunde/N"] },
+      { "rolle": "Ort", "frage": "Wo", "woerter": ["im/Präp", "Park/N"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["Fußball/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Der/Art", "Kapitän/N"] },
+      { "rolle": "Prädikat", "woerter": ["steuert/V"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["das/Art", "Schiff/N"] },
+      { "rolle": "ArtUndWeise", "woerter": ["sicher/Adj"] },
+      { "rolle": "Ort", "frage": "Wohin", "woerter": ["in/Präp", "den/Art", "Hafen/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Grund", "woerter": ["Wegen/Präp", "der/Art", "Hitze/N"] },
+      { "rolle": "Prädikat", "woerter": ["trinkt/V"] },
+      { "rolle": "Subjekt", "woerter": ["der/Art", "Gärtner/N"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["kaltes/Adj", "Wasser/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Zeit", "woerter": ["Abends/Adv"] },
+      { "rolle": "Prädikat", "woerter": ["liest/V"] },
+      { "rolle": "Subjekt", "woerter": ["Papa/N"] },
+      { "rolle": "Ort", "frage": "Wo", "woerter": ["im/Präp", "Wohnzimmer/N"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["die/Art", "Zeitung/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Die/Art", "Schülerin/N"] },
+      { "rolle": "Prädikat", "woerter": ["löst/V"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["die/Art", "Aufgabe/N"] },
+      { "rolle": "ArtUndWeise", "woerter": ["schnell/Adj"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Der/Art", "Hund/N", "und/Konj", "die/Art", "Katze/N"] },
+      { "rolle": "Prädikat", "woerter": ["spielen/V"], "frageVerb": "spielt" },
+      { "rolle": "ArtUndWeise", "woerter": ["fröhlich/Adj"] },
+      { "rolle": "Ort", "frage": "Wo", "woerter": ["im/Präp", "Garten/N"] }
+    ] },
+    { "glieder": [
+      { "rolle": "Subjekt", "woerter": ["Unsere/Pron", "Nachbarin/N"] },
+      { "rolle": "Prädikat", "woerter": ["gießt/V"] },
+      { "rolle": "Zeit", "woerter": ["im/Präp", "Urlaub/N"] },
+      { "rolle": "Akkusativobjekt", "woerter": ["unsere/Pron", "Blumen/N"] }
+    ] }
+  ]
+}

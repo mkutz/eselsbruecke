@@ -1,0 +1,182 @@
+// Gemeinsame Bausteine aller Spiele: Name, Speicher, Klang, Vorlesen.
+
+export const NAME = 'Eselsbrücke';
+
+// Der Speicherschlüssel hängt absichtlich NICHT am Namen der Seite,
+// damit ein Umbenennen keinen Fortschritt löscht.
+const SPEICHER_SCHLUESSEL = 'lernspiele-fortschritt-v1';
+
+const STANDARD = { ton: true, vorlesen: true, spiele: {} };
+
+export function ladeFortschritt() {
+  try {
+    const roh = JSON.parse(localStorage.getItem(SPEICHER_SCHLUESSEL) || '{}');
+    return { ...STANDARD, ...roh, spiele: { ...(roh.spiele || {}) } };
+  } catch {
+    return structuredClone(STANDARD);
+  }
+}
+
+export function speichereFortschritt(stand) {
+  try {
+    localStorage.setItem(SPEICHER_SCHLUESSEL, JSON.stringify(stand));
+  } catch {
+    // Privates Surfen o. ä. – dann eben ohne Speichern.
+  }
+}
+
+/** Liefert den Spielstand eines Spiels und eine Funktion zum Sichern. */
+export function spielstand(spiel, standard = {}) {
+  const alles = ladeFortschritt();
+  alles.spiele[spiel] = { ...standard, ...(alles.spiele[spiel] || {}) };
+  return {
+    alles,
+    daten: alles.spiele[spiel],
+    sichern() { speichereFortschritt(alles); },
+  };
+}
+
+// ---------- Klang (sanft, alles synthetisch, keine Dateien) ----------
+
+let audio;
+function ctx() {
+  if (!audio) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    audio = new AC();
+  }
+  if (audio.state === 'suspended') audio.resume();
+  return audio;
+}
+
+function ton(frequenz, start, dauer, { typ = 'sine', lautstaerke = 0.18, bis } = {}) {
+  const a = ctx();
+  if (!a) return;
+  const t = a.currentTime + start;
+  const osc = a.createOscillator();
+  const gain = a.createGain();
+  osc.type = typ;
+  osc.frequency.setValueAtTime(frequenz, t);
+  if (bis) osc.frequency.exponentialRampToValueAtTime(bis, t + dauer);
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(lautstaerke, t + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + dauer);
+  osc.connect(gain).connect(a.destination);
+  osc.start(t);
+  osc.stop(t + dauer + 0.05);
+}
+
+function rauschen(start, dauer, lautstaerke = 0.08) {
+  const a = ctx();
+  if (!a) return;
+  const t = a.currentTime + start;
+  const puffer = a.createBuffer(1, Math.floor(a.sampleRate * dauer), a.sampleRate);
+  const d = puffer.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+  const quelle = a.createBufferSource();
+  quelle.buffer = puffer;
+  const filter = a.createBiquadFilter();
+  filter.type = 'bandpass';
+  filter.frequency.value = 900;
+  const gain = a.createGain();
+  gain.gain.value = lautstaerke;
+  quelle.connect(filter).connect(gain).connect(a.destination);
+  quelle.start(t);
+}
+
+export const klang = {
+  an: true,
+  entsperren() { ctx(); },
+  richtig() {
+    if (!this.an) return;
+    ton(660, 0, 0.25);
+    ton(990, 0.09, 0.35, { lautstaerke: 0.14 });
+  },
+  hmm() {
+    if (!this.an) return;
+    ton(330, 0, 0.22, { typ: 'triangle', lautstaerke: 0.12, bis: 260 });
+  },
+  tipp() {
+    if (!this.an) return;
+    ton(520, 0, 0.12, { lautstaerke: 0.08 });
+  },
+  pfiff() {
+    if (!this.an) return;
+    ton(880, 0, 0.5, { typ: 'triangle', lautstaerke: 0.12 });
+    ton(1100, 0.02, 0.5, { typ: 'triangle', lautstaerke: 0.08 });
+    for (let i = 0; i < 6; i++) rauschen(0.6 + i * (0.42 - i * 0.04), 0.22, 0.06 + i * 0.01);
+  },
+  fanfare() {
+    if (!this.an) return;
+    [523, 659, 784, 1047].forEach((f, i) => ton(f, i * 0.11, 0.4, { lautstaerke: 0.12 }));
+  },
+};
+
+// ---------- Vorlesen ----------
+
+let stimme;
+function deutscheStimme() {
+  if (stimme !== undefined) return stimme;
+  const alle = window.speechSynthesis?.getVoices() || [];
+  if (!alle.length) return null; // Stimmen noch nicht geladen – beim nächsten Mal erneut versuchen
+  stimme = alle.find((s) => s.lang === 'de-DE' && /Anna|Petra|Helena/i.test(s.name))
+    || alle.find((s) => s.lang?.startsWith('de')) || null;
+  return stimme;
+}
+
+export const vorlesen = {
+  an: true,
+  verfuegbar: 'speechSynthesis' in window,
+  sprich(text, { immer = false } = {}) {
+    if (!this.verfuegbar || (!this.an && !immer)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'de-DE';
+    u.rate = 0.92;
+    const s = deutscheStimme();
+    if (s) u.voice = s;
+    window.speechSynthesis.speak(u);
+  },
+  stopp() {
+    if (this.verfuegbar) window.speechSynthesis.cancel();
+  },
+};
+
+// ---------- Kleinkram ----------
+
+export const warte = (ms) => new Promise((r) => setTimeout(r, ms));
+
+export function html(strings, ...werte) {
+  return strings.reduce((s, str, i) => s + str + (i < werte.length ? werte[i] : ''), '');
+}
+
+export function escape(text) {
+  return String(text).replace(/[&<>"']/g, (z) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[z]));
+}
+
+export function zufall(liste) {
+  return liste[Math.floor(Math.random() * liste.length)];
+}
+
+/** Einstellungen aus dem Speicher auf Klang und Vorlesen anwenden. */
+export function einstellungenAnwenden() {
+  const f = ladeFortschritt();
+  klang.an = f.ton;
+  vorlesen.an = f.vorlesen;
+  return f;
+}
+
+export function setzeEinstellung(name, wert) {
+  const f = ladeFortschritt();
+  f[name] = wert;
+  speichereFortschritt(f);
+  einstellungenAnwenden();
+}
+
+/** Service Worker für Offline-Betrieb – nicht auf dem eigenen Rechner beim Entwickeln. */
+export function offlineAktivieren(pfadZurWurzel = './') {
+  const lokal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  if ('serviceWorker' in navigator && !lokal) {
+    navigator.serviceWorker.register(`${pfadZurWurzel}sw.js`).catch(() => {});
+  }
+}

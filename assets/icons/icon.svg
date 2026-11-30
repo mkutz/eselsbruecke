@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#a9d3e6"/>
+  <ellipse cx="256" cy="470" rx="320" ry="110" fill="#7cc0dc"/>
+  <path d="M-10 470 Q256 300 522 470" stroke="#7f5427" stroke-width="52" fill="none"/>
+  <path d="M-10 470 Q256 300 522 470" stroke="#c99760" stroke-width="36" fill="none" stroke-dasharray="12 16"/>
+  <!-- Ohren -->
+  <g transform="rotate(-18 190 150)">
+    <ellipse cx="190" cy="140" rx="34" ry="95" fill="#8d8f94"/>
+    <ellipse cx="190" cy="150" rx="17" ry="70" fill="#e7b9b4"/>
+  </g>
+  <g transform="rotate(18 322 150)">
+    <ellipse cx="322" cy="140" rx="34" ry="95" fill="#8d8f94"/>
+    <ellipse cx="322" cy="150" rx="17" ry="70" fill="#e7b9b4"/>
+  </g>
+  <!-- Mähne -->
+  <path d="M220 170 Q256 120 292 170 Q256 150 220 170Z" fill="#4d4f55"/>
+  <!-- Kopf -->
+  <ellipse cx="256" cy="275" rx="105" ry="118" fill="#9a9ca1"/>
+  <!-- Maul -->
+  <ellipse cx="256" cy="340" rx="78" ry="62" fill="#e9e4dc"/>
+  <ellipse cx="228" cy="335" rx="9" ry="13" fill="#5a4a45"/>
+  <ellipse cx="284" cy="335" rx="9" ry="13" fill="#5a4a45"/>
+  <path d="M232 372 Q256 388 280 372" stroke="#5a4a45" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- Augen -->
+  <circle cx="212" cy="245" r="15" fill="#2f3a36"/>
+  <circle cx="300" cy="245" r="15" fill="#2f3a36"/>
+  <circle cx="217" cy="240" r="5" fill="#fff"/>
+  <circle cx="305" cy="240" r="5" fill="#fff"/>
+  <!-- Wangen -->
+  <circle cx="186" cy="290" r="14" fill="#e7a3a0" opacity="0.6"/>
+  <circle cx="326" cy="290" r="14" fill="#e7a3a0" opacity="0.6"/>
+</svg>

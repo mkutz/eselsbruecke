@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Eselsbrücke</title>
+  <meta name="description" content="Kleine, ruhige Lernspiele für Deutsch, Mathe und Englisch.">
+  <meta name="theme-color" content="#a9d3e6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Eselsbrücke">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <style>
+    body {
+      min-height: 100%;
+      background: linear-gradient(#cfe8f3 0%, #a9d3e6 100%);
+      display: flex;
+      flex-direction: column;
+    }
+    .titel {
+      text-align: center;
+      padding: calc(env(safe-area-inset-top) + 18px) 16px 0;
+    }
+    .titel h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      letter-spacing: 0.02em;
+      color: #2c5a6b;
+    }
+    .titel p { margin: 4px 0 0; color: #3f6b7a; font-size: 1.1rem; }
+
+    .karte-insel {
+      position: relative;
+      width: min(100%, calc((100dvh - 120px) * 10 / 7), 1100px);
+      aspect-ratio: 10 / 7;
+      margin: 0 auto;
+      flex: none;
+    }
+    .karte-insel svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    .ort {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 14px 10px;
+      border: none;
+      border-radius: 18px;
+      background: rgba(255, 250, 240, 0.92);
+      box-shadow: var(--schatten);
+      text-decoration: none;
+      color: var(--tinte);
+      font-weight: 700;
+      font-size: clamp(0.85rem, 2vw, 1.15rem);
+      white-space: nowrap;
+      transition: transform 0.15s ease;
+    }
+    .ort .symbol { font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1; }
+    .ort .fach { font-size: 0.75em; font-weight: 600; color: var(--tinte-weich); }
+    .ort.offen { animation: winken 3s ease-in-out infinite; }
+    .ort.offen:active { transform: translate(-50%, -50%) scale(0.96); }
+    .ort.bald { opacity: 0.72; background: rgba(255, 250, 240, 0.7); cursor: default; }
+    .ort.bald .fach::after { content: " · kommt bald"; }
+    @keyframes winken {
+      0%, 100% { transform: translate(-50%, -50%); }
+      50% { transform: translate(-50%, calc(-50% - 5px)); }
+    }
+
+    .fuss {
+      text-align: center;
+      padding: 8px 16px calc(env(safe-area-inset-bottom) + 12px);
+      color: #3f6b7a;
+      font-size: 0.85rem;
+    }
+    .fuss a { color: inherit; }
+
+    .welle { animation: wellen 6s ease-in-out infinite; }
+    .welle:nth-of-type(2) { animation-delay: -2s; }
+    .welle:nth-of-type(3) { animation-delay: -4s; }
+    @keyframes wellen { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(12px); } }
+    .wolke { animation: ziehen 60s linear infinite; }
+    .wolke.zwei { animation-duration: 85s; animation-delay: -30s; }
+    @keyframes ziehen { from { transform: translateX(-200px); } to { transform: translateX(1200px); } }
+  </style>
+</head>
+<body>
+  <header class="titel">
+    <h1>Eselsbrücke</h1>
+    <p>Über die Brücke auf die Insel – wohin möchtest du heute?</p>
+  </header>
+
+  <main class="karte-insel">
+    <svg viewBox="0 0 1000 700" aria-hidden="true">
+      <defs>
+        <radialGradient id="g-insel" cx="50%" cy="45%" r="60%">
+          <stop offset="0" stop-color="#a8d483"/>
+          <stop offset="1" stop-color="#7fb562"/>
+        </radialGradient>
+      </defs>
+      <!-- Wolken -->
+      <g class="wolke" fill="#fff" opacity="0.8">
+        <ellipse cx="100" cy="60" rx="60" ry="20"/><ellipse cx="135" cy="48" rx="38" ry="22"/>
+      </g>
+      <g class="wolke zwei" fill="#fff" opacity="0.65">
+        <ellipse cx="0" cy="110" rx="70" ry="18"/><ellipse cx="30" cy="98" rx="40" ry="20"/>
+      </g>
+      <!-- Wellen -->
+      <g stroke="#e8f5fb" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.8">
+        <path class="welle" d="M60 520 q20 -12 40 0 t40 0"/>
+        <path class="welle" d="M850 610 q20 -12 40 0 t40 0"/>
+        <path class="welle" d="M880 170 q20 -12 40 0 t40 0"/>
+      </g>
+      <!-- Strand und Insel -->
+      <path d="M210 330 C190 210 330 120 500 125 C680 130 830 190 850 320 C870 450 780 590 560 600 C380 610 240 560 215 440 Z" fill="#f3e3bd"/>
+      <path d="M232 330 C215 225 340 145 500 148 C665 152 808 205 826 320 C845 440 760 570 560 578 C390 586 262 545 240 438 Z" fill="url(#g-insel)"/>
+
+      <!-- Brücke von links unten -->
+      <g>
+        <path d="M40 640 C120 600 180 560 245 500" stroke="#7f5427" stroke-width="34" fill="none" stroke-linecap="round"/>
+        <path d="M40 640 C120 600 180 560 245 500" stroke="#c99760" stroke-width="26" fill="none" stroke-linecap="round" stroke-dasharray="6 10"/>
+        <path d="M30 622 C110 582 170 542 232 484" stroke="#7f5427" stroke-width="4" fill="none"/>
+        <path d="M52 660 C132 620 192 580 258 518" stroke="#7f5427" stroke-width="4" fill="none"/>
+        <text x="118" y="600" font-size="46">🫏</text>
+      </g>
+
+      <!-- Satzbahnhof: Gleis-Schleife oben links -->
+      <g>
+        <ellipse cx="380" cy="275" rx="120" ry="62" fill="none" stroke="#7f5427" stroke-width="12"/>
+        <ellipse cx="380" cy="275" rx="120" ry="62" fill="none" stroke="#c9b48a" stroke-width="6" stroke-dasharray="3 9"/>
+        <rect x="335" y="215" width="80" height="44" rx="6" fill="#e8c27a"/>
+        <path d="M325 218 L375 192 L425 218 Z" fill="#b5523b"/>
+      </g>
+
+      <!-- Angelsteg: Teich rechts oben -->
+      <g>
+        <ellipse cx="660" cy="255" rx="95" ry="55" fill="#7cc0dc"/>
+        <ellipse cx="660" cy="255" rx="95" ry="55" fill="none" stroke="#5aa6c6" stroke-width="4"/>
+        <rect x="580" y="250" width="70" height="12" fill="#a8743d"/>
+      </g>
+
+      <!-- Schrebergarten: Beete unten links -->
+      <g>
+        <rect x="300" y="420" width="70" height="50" rx="4" fill="#8a5a33"/>
+        <rect x="380" y="420" width="70" height="50" rx="4" fill="#8a5a33"/>
+        <rect x="300" y="478" width="150" height="34" rx="4" fill="#8a5a33"/>
+        <g fill="#5f9e45"><circle cx="318" cy="440" r="7"/><circle cx="345" cy="452" r="7"/><circle cx="398" cy="438" r="7"/><circle cx="430" cy="455" r="7"/></g>
+      </g>
+
+      <!-- Teestube: Häuschen unten rechts -->
+      <g>
+        <rect x="610" y="430" width="90" height="62" rx="6" fill="#f0d9b5"/>
+        <path d="M598 434 L655 392 L712 434 Z" fill="#6f7fb8"/>
+        <rect x="642" y="456" width="24" height="36" rx="3" fill="#8a5a33"/>
+      </g>
+
+      <!-- Bäume -->
+      <g fill="#5d9a48">
+        <circle cx="520" cy="190" r="22"/><circle cx="545" cy="205" r="18"/>
+        <circle cx="770" cy="380" r="22"/><circle cx="520" cy="540" r="20"/>
+        <circle cx="270" cy="380" r="18"/>
+      </g>
+    </svg>
+
+    <a class="ort offen" href="satzbahnhof/" style="left: 38%; top: 30%;">
+      <span class="symbol">🚂</span>
+      <span>Satzbahnhof</span>
+      <span class="fach">Deutsch</span>
+    </a>
+    <span class="ort bald" style="left: 66%; top: 27%;" aria-disabled="true">
+      <span class="symbol">🎣</span>
+      <span>Angelsteg</span>
+      <span class="fach">Mathe</span>
+    </span>
+    <span class="ort bald" style="left: 37.5%; top: 70%;" aria-disabled="true">
+      <span class="symbol">🌱</span>
+      <span>Schrebergarten</span>
+      <span class="fach">Mathe</span>
+    </span>
+    <span class="ort bald" style="left: 66%; top: 68%;" aria-disabled="true">
+      <span class="symbol">🫖</span>
+      <span>Teestube</span>
+      <span class="fach">Englisch</span>
+    </span>
+  </main>
+
+  <footer class="fuss">
+    Open Source auf <a href="https://github.com/mkutz/eselsbruecke">GitHub</a>
+  </footer>
+
+  <script type="module">
+    import { offlineAktivieren } from './assets/js/app.js';
+    offlineAktivieren('./');
+  </script>
+</body>
+</html>

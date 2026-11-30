@@ -1,0 +1,66 @@
+# Eselsbrücke
+
+Kleine, ruhige Lernspiele für die Schule – gemacht für ein Kind in der 6. Klasse (NRW), gespielt auf dem iPad.
+
+Kein Zeitdruck, keine Leben, keine Ranglisten. Jedes Spiel soll ein Thema **anschaulich** machen,
+nicht bloß abfragen. Als Belohnung wird ein kleiner Ort auf der Insel nach und nach gemütlicher.
+
+## Die Insel
+
+| Ort | Fach | Thema | Stand |
+| --- | --- | --- | --- |
+| 🚂 Satzbahnhof | Deutsch | Wortarten und Satzglieder | spielbar |
+| 🎣 Angelsteg | Mathe | Brüche und Dezimalzahlen am Zahlenstrahl | geplant |
+| 🌱 Schrebergarten | Mathe | Einheiten umrechnen (m, cm, m², a, ha …) | geplant |
+| 🫖 Teestube | Englisch | Vokabeln | geplant |
+
+### Satzbahnhof
+
+- **Gleis 1 – Verladestation (Wortarten):** Die Wörter eines Satzes stehen als Kisten auf dem Bahnsteig
+  und müssen in den Wagen ihrer Wortart. Bei Fehlern erinnert Emil, der Esel, an die passende Probe
+  (Artikelprobe, Steigern, Beugen …). Drei Stufen.
+- **Gleis 2 – Rangierbahnhof (Satzglieder):** Wörter, die zusammengehören, werden aneinandergekoppelt.
+  Bei der **Umstellprobe** rangiert der Zug wirklich um – und man hört (Vorlesen) und sieht,
+  ob der Satz noch richtig klingt. Danach die **Frageprobe**: Man stellt jedem Wagen eine Frage
+  („Wo schläft der alte Hund?“) und bemalt ihn in der Farbe seines Satzglieds. Zwei Stufen.
+
+## Ausprobieren
+
+Keine Installation nötig – es ist reines HTML, CSS und JavaScript ohne Build-Schritt.
+
+```bash
+npm start            # startet einen kleinen Server auf http://localhost:8642
+npm test             # Logik-Tests und Prüfung aller Inhaltsdateien
+```
+
+(`npm start` braucht nur Python 3; jeder andere statische Server geht auch.)
+
+Auf dem iPad: Seite in Safari öffnen → Teilen → **Zum Home-Bildschirm**. Dann startet sie wie eine App,
+im Vollbild und auch offline. Der Fortschritt wird nur auf dem Gerät gespeichert.
+
+## Neue Inhalte
+
+Die Spiele und ihre Inhalte sind getrennt. Neue Sätze kommen als JSON-Datei nach `inhalte/deutsch/`
+und werden in `inhalte/deutsch/index.json` eingetragen. Das Format steht in [INHALTE.md](INHALTE.md).
+
+Wichtig: Das Repository ist öffentlich. Aufgaben aus Schulbüchern werden deshalb **nicht abgeschrieben** –
+wir nehmen Thema und Wortschatz einer Buchseite und schreiben eigene Sätze dazu.
+
+## Aufbau
+
+```
+index.html               Insel (Startseite)
+assets/                  gemeinsame Gestaltung, Speicher, Klänge, Vorlesen, Icons
+satzbahnhof/             das Deutsch-Spiel
+  logik.js               reine Spiellogik (getestet)
+  wortarten.js           Gleis 1
+  satzglieder.js         Gleis 2
+inhalte/deutsch/         Sätze als JSON
+tests/                   Tests mit node:test
+tools/pruefe-inhalte.mjs prüft alle Inhaltsdateien
+sw.js                    Offline-Unterstützung
+```
+
+## Lizenz
+
+[MIT](LICENSE)
