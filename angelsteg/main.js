@@ -5,7 +5,7 @@ import {
 } from '../assets/js/app.js';
 import {
   PLAETZE, aufgabe, dezimalText, gekuerzt, gleich, kgV, kleinsterOffen, nennerName, passtAufRaster, prozentText,
-  pruefePose, pruefeSumme, sprechText, stellen, wert, zahl,
+  pruefeWurf, pruefeSumme, sprechText, stellen, wert, zahl,
 } from './logik.js';
 import { Steg, zahlHTML } from './steg.js';
 
@@ -14,7 +14,7 @@ offlineAktivieren('../');
 einstellungenAnwenden();
 tonVorbereiten();
 
-const stand = spielstand('angelsteg', { fang: 0, runden: 0, stufe: { pose: 0, namen: 0, ordnen: 0, addieren: 0 } });
+const stand = spielstand('angelsteg', { fang: 0, runden: 0, stufe: { zielwurf: 0, namen: 0, ordnen: 0, addieren: 0 } });
 const FANG = ['🐠', '🦀', '🐡', '🦐', '🐢', '🐙', '🐸', '🦆', '🐚', '🦑', '🐌', '🦦', '🐬', '🦭', '🐳', '🪼', '🦞', '🐊', '🦩', '🐋'];
 const LOB = ['Petri Heil!', 'Angebissen!', 'Gefangen!', 'Schön!', 'Genau.', 'Prima.'];
 const lob = () => LOB[Math.floor(Math.random() * LOB.length)];
@@ -43,7 +43,7 @@ function verbindeTon() {
 
 // ---------- Startbildschirm ----------
 
-const SYMBOL = { pose: '🎯', namen: '🏷️', ordnen: '🏁', addieren: '🧵' };
+const SYMBOL = { zielwurf: '🎯', namen: '🏷️', ordnen: '🏁', addieren: '🧵' };
 
 function zeigeStart() {
   document.body.dataset.ansicht = 'start';
@@ -157,10 +157,10 @@ function alleNamen(a) {
 function knopfLeiste(ctx, { mitWurf = true } = {}) {
   ctx.steuerung.innerHTML = `
     <div class="raster-wahl" hidden></div>
-    <div class="pose-knoepfe">
-      <button class="knopf" data-schritt="-1" aria-label="Pose nach links">◀</button>
+    <div class="wurf-knoepfe">
+      <button class="knopf" data-schritt="-1" aria-label="Schwimmer nach links">◀</button>
       ${mitWurf ? '<button class="knopf haupt" id="werfen">🎣 Auswerfen</button>' : ''}
-      <button class="knopf" data-schritt="1" aria-label="Pose nach rechts">▶</button>
+      <button class="knopf" data-schritt="1" aria-label="Schwimmer nach rechts">▶</button>
     </div>`;
   ctx.steuerung.querySelectorAll('[data-schritt]').forEach((b) => b.addEventListener('click', () => {
     if (ctx.steg.beweglich) { ctx.steg.schiebe(Number(b.dataset.schritt)); klang.tipp(); }
@@ -172,9 +172,9 @@ const sperren = (ctx, an) => {
   ctx.steg.beweglich = !an;
 };
 
-// ---------- Platz 1: Pose setzen ----------
+// ---------- Platz 1: Zielwurf ----------
 
-function poseHinweis(a, g, fehler) {
+function wurfHinweis(a, g, fehler) {
   const z = a.ziel;
   const anzahl = (z.z * g) / z.n;
   if (fehler >= 2) return `Siehst du den Schatten im Wasser? Dort schwimmt ${zahlHTML(z)}. Das sind ${anzahl} Planken.`;
@@ -190,17 +190,17 @@ function poseHinweis(a, g, fehler) {
   return `Hier ist jede Planke ein ${nennerName(g, 'ein')}. Wie viele ${nennerName(g)} sind ${zahlHTML(z)}? ${tipp}`;
 }
 
-function spielePose(ctx, a) {
+function spieleWurf(ctx, a) {
   return new Promise((fertig) => {
     const { steg } = ctx;
     let fehler = 0;
     steg.leeren();
     steg.setzeMax(a.max);
     steg.raster(a.raster);
-    steg.pose(true);
-    steg.poseSetzen(0);
+    steg.schwimmer(true);
+    steg.schwimmerSetzen(0);
     ctx.aufgabe(`Fang den Fisch bei ${zahlHTML(a.ziel)}`, `Fang den Fisch bei ${sprechText(a.ziel)}.`);
-    if (ctx.erste) ctx.sag('Zieh die Pose über den Steg – oder nimm die Pfeile. Dann wirf aus! Die Planken helfen beim Zählen.');
+    if (ctx.erste) ctx.sag('Zieh den Schwimmer über den Steg – oder nimm die Pfeile. Dann wirf aus! Die Planken helfen beim Zählen.');
     knopfLeiste(ctx);
 
     ctx.steuerung.querySelector('#werfen').addEventListener('click', async () => {
@@ -209,7 +209,7 @@ function spielePose(ctx, a) {
       steg.platsch();
       await warte(650);
       if (ctx.weg) return;
-      if (pruefePose(a, steg.k, steg.g)) {
+      if (pruefeWurf(a, steg.k, steg.g)) {
         klang.richtig();
         await steg.fang();
         steg.fisch(a.ziel, { schild: alleNamen(a.ziel), klasse: 'gefangen' });
@@ -220,7 +220,7 @@ function spielePose(ctx, a) {
       }
       fehler++;
       klang.hmm();
-      ctx.sag(`Hier beißt nichts an. ${poseHinweis(a, steg.g, fehler)}`, 'hmm');
+      ctx.sag(`Hier beißt nichts an. ${wurfHinweis(a, steg.g, fehler)}`, 'hmm');
       if (fehler === 2) steg.fisch(a.ziel, { schild: null, klasse: 'schatten' });
       sperren(ctx, false);
     });
@@ -271,7 +271,7 @@ function spieleNamen(ctx, a) {
     const richtig = a.optionen[a.richtig];
     let fehler = 0;
     steg.leeren();
-    steg.pose(false);
+    steg.schwimmer(false);
     steg.setzeMax(a.max);
     steg.raster(a.raster);
     const marke = steg.fisch(a.fisch);
@@ -316,7 +316,7 @@ function spieleOrdnen(ctx, a) {
     let hier = 0;
     let beschaeftigt = false;
     steg.leeren();
-    steg.pose(false);
+    steg.schwimmer(false);
     steg.setzeMax(a.max);
     steg.raster(10);
     ctx.steuerung.innerHTML = '';
@@ -365,15 +365,15 @@ function spieleAddieren(ctx, a) {
     steg.leeren();
     steg.setzeMax(a.max);
     steg.raster(a.raster);
-    steg.pose(true, { anzeige: true, form });
-    steg.poseSetzen(0);
+    steg.schwimmer(true, { anzeige: true, form });
+    steg.schwimmerSetzen(0);
     const leineA = steg.leine(0, wert(a.a), zahlHTML(a.a), ORANGE);
     const leineB = steg.leine(wert(a.a), wert(a.summe), zahlHTML(a.b), BLAU);
     ctx.aufgabe(`${zahlHTML(a.a)} + ${zahlHTML(a.b)} = ?`, `${sprechText(a.a)} plus ${sprechText(a.b)}`);
     if (ctx.erste) {
       ctx.sag(a.rasterWahl
-        ? 'Zwei Leinen hintereinander. Wähle Planken, bei denen beide Leinen genau an einer Kante enden. Dann setz die Pose ans Ende!'
-        : 'Zwei Leinen hintereinander. Setz die Pose ans Ende der blauen Leine und wirf aus!');
+        ? 'Zwei Leinen hintereinander. Wähle Planken, bei denen beide Leinen genau an einer Kante enden. Dann setz den Schwimmer ans Ende!'
+        : 'Zwei Leinen hintereinander. Setz den Schwimmer ans Ende der blauen Leine und wirf aus!');
     }
     knopfLeiste(ctx);
 
@@ -438,6 +438,6 @@ function spieleAddieren(ctx, a) {
   });
 }
 
-const SPIELE = { pose: spielePose, namen: spieleNamen, ordnen: spieleOrdnen, addieren: spieleAddieren };
+const SPIELE = { zielwurf: spieleWurf, namen: spieleNamen, ordnen: spieleOrdnen, addieren: spieleAddieren };
 
 zeigeStart();

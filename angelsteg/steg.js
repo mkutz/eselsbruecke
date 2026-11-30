@@ -1,4 +1,4 @@
-// Der Steg als Zahlenstrahl: Planken, Pose mit Angelschnur, Fische und Leinen.
+// Der Steg als Zahlenstrahl: Planken, Schwimmer an der Angelschnur, Fische und Leinen.
 
 import { escape } from '../assets/js/app.js';
 import { ablesen, text, wert } from './logik.js';
@@ -31,13 +31,13 @@ export class Steg {
           <div class="feinstriche"></div>
           <div class="beschriftung"></div>
           <div class="unten"></div>
-          <div class="pose" hidden><span class="schwimmer"></span><span class="anzeige"></span></div>
+          <div class="schwimmer" hidden><span class="korpus"></span><span class="anzeige"></span></div>
         </div>
         <div class="schwarm"></div>
       </div>`;
     this.szene = el.querySelector('.szene');
     this.linie = el.querySelector('.linie');
-    this.teile = Object.fromEntries(['oben', 'ganze', 'planken', 'gezaehlt', 'feinstriche', 'beschriftung', 'unten', 'pose']
+    this.teile = Object.fromEntries(['oben', 'ganze', 'planken', 'gezaehlt', 'feinstriche', 'beschriftung', 'unten', 'schwimmer']
       .map((t) => [t, this.linie.querySelector(`.${t}`)]));
     this.schwarmEl = el.querySelector('.schwarm');
     this.svg = el.querySelector('.schnur');
@@ -47,7 +47,7 @@ export class Steg {
     this.beweglich = false;
     this.form = 'bruch';
     this.anzeigeAn = false;
-    this.beiPose = null;
+    this.beiSchwimmer = null;
 
     this.szene.addEventListener('pointerdown', (e) => {
       if (!this.beweglich || e.target.closest('button')) return;
@@ -97,40 +97,40 @@ export class Steg {
     }
     this.teile.beschriftung.innerHTML = marken;
     this.teile.beschriftung.classList.toggle('eng', g * this.max > 12 && !fein);
-    this.poseSetzen(Math.min(this.k, g * this.max));
+    this.schwimmerSetzen(Math.min(this.k, g * this.max));
   }
 
-  // ---------- Pose ----------
+  // ---------- Schwimmer ----------
 
-  pose(an, { anzeige = false, form = 'bruch' } = {}) {
+  schwimmer(an, { anzeige = false, form = 'bruch' } = {}) {
     this.beweglich = an;
     this.anzeigeAn = anzeige;
     this.form = form;
-    this.teile.pose.hidden = !an;
+    this.teile.schwimmer.hidden = !an;
     this.teile.gezaehlt.hidden = !an;
-    if (an) this.poseSetzen(this.k);
+    if (an) this.schwimmerSetzen(this.k);
     this.schnur();
   }
 
-  poseSetzen(k) {
+  schwimmerSetzen(k) {
     this.k = Math.max(0, Math.min(this.g * this.max, k));
     const anteil = this.k / this.g;
-    this.teile.pose.style.left = this.x(anteil);
+    this.teile.schwimmer.style.left = this.x(anteil);
     this.teile.gezaehlt.style.width = this.x(anteil);
-    const anz = this.teile.pose.querySelector('.anzeige');
+    const anz = this.teile.schwimmer.querySelector('.anzeige');
     anz.innerHTML = this.anzeigeAn ? ablesenHTML(this.k, this.g, this.form) : '';
     anz.hidden = !this.anzeigeAn;
     this.schnur();
-    this.beiPose?.(this.k);
+    this.beiSchwimmer?.(this.k);
   }
 
-  schiebe(schritte) { this.poseSetzen(this.k + schritte); }
+  schiebe(schritte) { this.schwimmerSetzen(this.k + schritte); }
 
   zieheZu(clientX) {
     const r = this.linie.getBoundingClientRect();
     const anteil = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
     const k = Math.round(anteil * this.g * this.max);
-    if (k !== this.k) this.poseSetzen(k);
+    if (k !== this.k) this.schwimmerSetzen(k);
   }
 
   /** Rute und Angelschnur neu zeichnen. */
@@ -143,10 +143,10 @@ export class Steg {
     const spitze = { x: hand.x + 46, y: hand.y - 70 };
     this.svg.querySelector('.rute').setAttribute('d', `M${hand.x} ${hand.y} Q${hand.x + 14} ${hand.y - 50} ${spitze.x} ${spitze.y}`);
     let ziel;
-    if (!this.teile.pose.hidden) {
-      // Aus dem Plankenstand rechnen – die Pose selbst gleitet noch (CSS-Übergang).
+    if (!this.teile.schwimmer.hidden) {
+      // Aus dem Plankenstand rechnen – der Schwimmer selbst gleitet noch (CSS-Übergang).
       const l = this.linie.getBoundingClientRect();
-      const p = this.teile.pose.querySelector('.schwimmer').getBoundingClientRect();
+      const p = this.teile.schwimmer.querySelector('.korpus').getBoundingClientRect();
       ziel = { x: l.left - s.left + (this.k / this.g / this.max) * l.width, y: p.top - s.top + 2 };
     } else {
       const w = this.szene.querySelector('.wasser').getBoundingClientRect();
@@ -188,7 +188,7 @@ export class Steg {
     this.schwarmEl.innerHTML = '';
   }
 
-  /** Ein Fisch springt an der Pose aus dem Wasser. */
+  /** Ein Fisch springt am Schwimmer aus dem Wasser. */
   async fang() {
     const el = document.createElement('span');
     el.className = 'springer';
@@ -203,7 +203,7 @@ export class Steg {
     el.remove();
   }
 
-  /** Wellenring dort, wo die Pose ins Wasser fällt. */
+  /** Wellenring dort, wo der Schwimmer ins Wasser fällt. */
   platsch() {
     const el = document.createElement('span');
     el.className = 'ring';
@@ -211,7 +211,7 @@ export class Steg {
     this.linie.append(el);
     el.animate([{ transform: 'translate(-50%, -50%) scale(0.2)', opacity: 1 }, { transform: 'translate(-50%, -50%) scale(1.6)', opacity: 0 }],
       { duration: 700, easing: 'ease-out' }).finished.then(() => el.remove());
-    this.teile.pose.animate([{ transform: 'translate(-50%, -14px)' }, { transform: 'translate(-50%, 4px)' }, { transform: 'translate(-50%, 0)' }],
+    this.teile.schwimmer.animate([{ transform: 'translate(-50%, -14px)' }, { transform: 'translate(-50%, 4px)' }, { transform: 'translate(-50%, 0)' }],
       { duration: 450, easing: 'ease-out' });
   }
 

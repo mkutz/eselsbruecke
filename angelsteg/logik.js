@@ -77,7 +77,7 @@ export function rasterFuer(a) {
   return gekuerzt(a).n;
 }
 
-/** Was die Pose auf Planke k bei g Planken pro Ganzes anzeigt. */
+/** Was der Schwimmer auf Planke k bei g Planken pro Ganzes anzeigt. */
 export function ablesen(k, g, form = 'bruch') {
   return form === 'bruch' ? `${k}/${g}` : text(zahl(k, g, form));
 }
@@ -118,8 +118,8 @@ function zufallsDezimal(rnd) {
 // ---------- Angelplätze ----------
 
 export const PLAETZE = {
-  pose: {
-    titel: 'Pose setzen',
+  zielwurf: {
+    titel: 'Zielwurf',
     text: 'Wirf die Angel genau dorthin, wo der Fisch schwimmt.',
     runde: 5,
     stufen: [
@@ -161,29 +161,29 @@ export const PLAETZE = {
 };
 
 export function aufgabe(platz, stufe, rnd = Math.random) {
-  return { pose: poseAufgabe, namen: namenAufgabe, ordnen: ordnenAufgabe, addieren: addierAufgabe }[platz](stufe, rnd);
+  return { zielwurf: wurfAufgabe, namen: namenAufgabe, ordnen: ordnenAufgabe, addieren: addierAufgabe }[platz](stufe, rnd);
 }
 
-// ----- Pose setzen -----
+// ----- Zielwurf -----
 
-export function poseAufgabe(stufe, rnd = Math.random) {
+export function wurfAufgabe(stufe, rnd = Math.random) {
   if (stufe === 0) {
     const b = zufallsBruch(rnd, [2, 3, 4, 5, 6, 8, 10]);
-    return { art: 'pose', ziel: zahl(b.z, b.n), max: 1, raster: b.n };
+    return { art: 'zielwurf', ziel: zahl(b.z, b.n), max: 1, raster: b.n };
   }
   if (stufe === 1) {
     const b = zufallsDezimal(rnd);
     const ziel = zahl(b.z, b.n, rnd() < 0.5 ? 'dezimal' : 'prozent');
-    return { art: 'pose', ziel, max: 1, raster: rasterFuer(ziel) };
+    return { art: 'zielwurf', ziel, max: 1, raster: rasterFuer(ziel) };
   }
   const b = zufallsBruch(rnd, [2, 3, 4, 5, 6, 8, 10, 12], 2);
   const form = stellen(b) !== null && stellen(b) <= 2 ? waehle(rnd, FORMEN) : 'bruch';
   const ziel = zahl(b.z, b.n, form);
   const andere = [2, 3, 4, 5, 6, 8, 10, 12, 20].filter((g) => g !== rasterFuer(ziel) && g !== b.n && passtAufRaster(b, g));
-  return { art: 'pose', ziel, max: wert(b) > 1 ? 2 : 1, raster: andere.length ? waehle(rnd, andere) : b.n };
+  return { art: 'zielwurf', ziel, max: wert(b) > 1 ? 2 : 1, raster: andere.length ? waehle(rnd, andere) : b.n };
 }
 
-export const pruefePose = (a, k, g) => k * a.ziel.n === a.ziel.z * g;
+export const pruefeWurf = (a, k, g) => k * a.ziel.n === a.ziel.z * g;
 
 // ----- Neue Namen -----
 

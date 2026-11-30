@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   ablesen, addierAufgabe, aufgabe, dezimalText, gleich, kleinsterOffen, namenAufgabe, NAMEN_TYPEN, nennerName,
-  ordnenAufgabe, passtAufRaster, PLAETZE, poseAufgabe, prozentText, pruefePose, pruefeSumme, sprechText, text, wert, zahl,
+  ordnenAufgabe, passtAufRaster, PLAETZE, wurfAufgabe, prozentText, pruefeWurf, pruefeSumme, sprechText, text, wert, zahl,
 } from '../angelsteg/logik.js';
 
 /** Vorhersagbarer Zufall für die Tests */
@@ -30,10 +30,10 @@ test('Vorlesen und Plankennamen', () => {
   assert.equal(nennerName(2, 'viele'), 'Halbe');
 });
 
-test('Pose und Planken', () => {
+test('Schwimmer und Planken', () => {
   const a = { ziel: zahl(3, 4) };
-  assert.ok(pruefePose(a, 6, 8));
-  assert.ok(!pruefePose(a, 5, 8));
+  assert.ok(pruefeWurf(a, 6, 8));
+  assert.ok(!pruefeWurf(a, 5, 8));
   assert.ok(passtAufRaster(zahl(3, 4), 8));
   assert.ok(!passtAufRaster(zahl(3, 4), 6));
   assert.equal(ablesen(7, 10, 'dezimal'), '0,7');
@@ -46,9 +46,9 @@ test('Alle Plätze und Stufen liefern sinnvolle Aufgaben', () => {
     info.stufen.forEach((_, stufe) => {
       for (let i = 0; i < 300; i++) {
         const a = aufgabe(platz, stufe, rnd);
-        if (a.art === 'pose') {
-          assert.ok(wert(a.ziel) > 0 && wert(a.ziel) < a.max, `Pose im Steg: ${text(a.ziel)}`);
-          assert.ok(passtAufRaster(a.ziel, a.raster), `Pose auf Planke: ${text(a.ziel)} / ${a.raster}`);
+        if (a.art === 'zielwurf') {
+          assert.ok(wert(a.ziel) > 0 && wert(a.ziel) < a.max, `Ziel im Steg: ${text(a.ziel)}`);
+          assert.ok(passtAufRaster(a.ziel, a.raster), `Ziel auf Planke: ${text(a.ziel)} / ${a.raster}`);
           assert.ok(text(a.ziel));
         }
         if (a.art === 'addieren') {
@@ -93,5 +93,5 @@ test('Wettangeln: kleinster offener Fisch', () => {
 test('Lange Leine: Summe', () => {
   const a = addierAufgabe(1, zufall(11));
   assert.ok(gleich(a.summe, { z: a.a.z * a.b.n + a.b.z * a.a.n, n: a.a.n * a.b.n }));
-  assert.equal(poseAufgabe(0, zufall(2)).max, 1);
+  assert.equal(wurfAufgabe(0, zufall(2)).max, 1);
 });
