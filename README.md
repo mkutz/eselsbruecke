@@ -11,7 +11,7 @@ nicht bloß abfragen. Als Belohnung wird ein kleiner Ort auf der Insel nach und 
 | --- | --- | --- | --- |
 | 🚂 Satzbahnhof | Deutsch | Wortarten und Satzglieder | spielbar |
 | 🎣 Angelsteg | Mathe | Brüche, Dezimalzahlen und Prozent am Zahlenstrahl: Zielwurf, neue Namen, ordnen, addieren | spielbar |
-| 🌱 Schrebergarten | Mathe | Einheiten umrechnen (m, cm, m², a, ha …) | geplant |
+| 🌱 Schrebergarten | Mathe | Größen umrechnen (Länge, Fläche, Volumen, Masse, Zeit), Fläche und Umfang, vergleichen | spielbar |
 | 🫖 Teestube | Englisch | Vokabeln schreiben mit Karteikasten | spielbar |
 
 ### Satzbahnhof
@@ -36,6 +36,20 @@ Zehntel … Emil angelt vom Ufer aus. Die Aufgaben werden zufällig erzeugt, je 
 - **Wettangeln:** Fische mit gemischten Schreibweisen der Größe nach fangen.
 - **Lange Leine:** Zwei Leinen hintereinander addieren. Erst Planken finden, an denen beide genau
   enden (gemeinsamer Nenner), dann den Schwimmer ans Ende setzen.
+
+### Schrebergarten
+
+Längen, Flächen, Volumen, Massen und Zeit – welche geübt werden, wählt man auf dem Startbildschirm.
+Die Aufgaben werden zufällig erzeugt, je drei Stufen:
+
+- **Kommakäfer:** Umrechnen mit der Einheitentafel. Die Zahl steht in der Tafel, ein Marienkäfer sitzt
+  als Komma hinter der Einheit. Nach der Antwort krabbelt er in die neue Einheit, und fehlende Nullen
+  wachsen nach. Typische Fehler (z. B. 3 m² 5 dm² = 3,5 m²) bekommen eine eigene Erklärung.
+  Bei der Zeit gibt es keine Kommatafel – dort zeigen Balken, dass eine Stunde 60 Minuten hat.
+- **Beete vermessen:** Fläche und Umfang von Rechtecken. Erst Platten zählen, dann rechnen, dann mit
+  gemischten Einheiten und Gärten in Ar. Bei der Fläche wachsen Pflanzen Reihe für Reihe, beim Umfang
+  wird der Zaun gezogen.
+- **Erntewaage:** Welche Menge ist größer? Die Waage kippt. In Stufe 3 kommen vier Kisten der Größe nach ins Regal.
 
 ### Teestube
 
@@ -80,7 +94,10 @@ satzbahnhof/             das Deutsch-Spiel
   logik.js               reine Spiellogik (getestet)
   wortarten.js           Gleis 1
   satzglieder.js         Gleis 2
-inhalte/deutsch/         Sätze als JSON
+angelsteg/               Mathe: Brüche, Dezimalzahlen, Prozent
+schrebergarten/          Mathe: Größen, Fläche und Umfang
+teestube/                Englisch: Vokabeln
+inhalte/                 Sätze und Vokabeln als JSON
 tests/                   Tests mit node:test
 tools/pruefe-inhalte.mjs prüft alle Inhaltsdateien
 sw.js                    Offline-Unterstützung
